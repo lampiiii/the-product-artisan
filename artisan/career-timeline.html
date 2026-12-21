@@ -30,8 +30,12 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     body { overflow-x: hidden; }
@@ -54,10 +58,10 @@
       font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
       color: var(--accent); background: var(--accent-bg);
       border-radius: var(--radius-pill); padding: 6px 14px; margin-bottom: 20px;
-      font-family: 'Google Sans', sans-serif;
+      font-family: var(--font-ui);
     }
     .tl-intro h1 {
-      font-family: 'Google Sans Display', sans-serif;
+      font-family: var(--font-display);
       font-size: clamp(30px, 5vw, 44px);
       font-weight: 500;
       letter-spacing: -0.5px;
@@ -92,11 +96,11 @@
     }
     .tl-stat:hover { transform: translateY(-3px); border-color: var(--border-strong); }
     .tl-stat-value {
-      font-family: 'Google Sans Display', sans-serif;
+      font-family: var(--font-display);
       font-size: 30px; font-weight: 500; color: var(--accent);
       letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 6px;
     }
-    .tl-stat-label { font-size: 12px; color: var(--text-tertiary); font-family: 'Google Sans', sans-serif; }
+    .tl-stat-label { font-size: 12px; color: var(--text-tertiary); font-family: var(--font-ui); }
 
     /* ---------- Filters ---------- */
     .tl-filters {
@@ -110,13 +114,13 @@
       padding: 9px 16px; border-radius: var(--radius-pill);
       border: 1px solid var(--border); background: var(--surface-card);
       color: var(--text-secondary); font-size: 13.5px; font-weight: 500;
-      font-family: 'Google Sans', sans-serif; cursor: pointer;
+      font-family: var(--font-ui); cursor: pointer;
       transition: all 0.18s ease;
     }
     .tl-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.6; }
     .tl-chip:hover { border-color: var(--border-strong); color: var(--text); }
-    .tl-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .tl-chip.active .dot { background: #fff; opacity: 1; }
+    .tl-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .tl-chip.active .dot { background: var(--on-accent); opacity: 1; }
 
     /* ---------- Timeline ---------- */
     .tl-wrap { max-width: 980px; margin: 0 auto; padding: 56px 20px 40px; position: relative; }
@@ -141,7 +145,7 @@
       transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease;
     }
     .tl-node.is-visible { opacity: 1; transform: translateY(0); }
-    .tl-node.tl-dim { opacity: 0.28 !important; filter: grayscale(0.6); pointer-events: none; }
+    .tl-node[hidden] { display: none; }
 
     .tl-marker {
       grid-column: 2; justify-self: center; align-self: start;
@@ -161,27 +165,28 @@
     .tl-marker--certification { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, var(--border)); }
     .tl-marker--milestone  { color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 45%, var(--border)); }
 
-    .tl-marker--current { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tl-marker--current { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
     .tl-card {
       background: var(--surface-card); border: 1px solid var(--border);
       border-radius: var(--radius-card); padding: 20px 22px;
-      margin-bottom: 40px; cursor: pointer;
+      margin-bottom: 40px;
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .tl-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .tl-card:has(.tl-toggle) { cursor: pointer; }
+    .tl-card:has(.tl-toggle):hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
 
     .tl-node:nth-child(odd) .tl-card  { grid-column: 1; text-align: right; }
     .tl-node:nth-child(even) .tl-card { grid-column: 3; text-align: left; }
     .tl-node:nth-child(odd) .tl-tags,
     .tl-node:nth-child(odd) .tl-toggle { justify-content: flex-end; }
 
-    .tl-date { font-family: 'Roboto Mono', monospace; font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
+    .tl-date { font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
     .tl-tags { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .tl-node:nth-child(even) .tl-tags { justify-content: flex-start; }
     .tl-tag {
       font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
-      padding: 3px 9px; border-radius: var(--radius-pill); font-family: 'Google Sans', sans-serif;
+      padding: 3px 9px; border-radius: var(--radius-pill); font-family: var(--font-ui);
     }
     .tl-tag--career        { background: var(--blue-bg); color: var(--blue); }
     .tl-tag--education     { background: var(--purple-bg); color: var(--purple); }
@@ -190,24 +195,27 @@
     .tl-tag--milestone     { background: var(--yellow-bg); color: var(--yellow); }
     .tl-tag--current       { background: var(--green-bg); color: var(--green); }
 
-    .tl-card h3 { font-family: 'Google Sans Display', sans-serif; font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 4px; letter-spacing: -0.2px; }
-    .tl-org { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 10px; font-family: 'Google Sans', sans-serif; }
+    .tl-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 4px; letter-spacing: -0.2px; }
+    .tl-org { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 10px; font-family: var(--font-ui); }
     .tl-summary { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 
     .tl-toggle {
       display: inline-flex; align-items: center; gap: 6px;
       margin-top: 12px; background: none; border: none; cursor: pointer;
       font-size: 12.5px; font-weight: 500; color: var(--accent);
-      font-family: 'Google Sans', sans-serif; padding: 0;
+      font-family: var(--font-ui); padding: 0;
     }
     .tl-toggle svg { width: 14px; height: 14px; transition: transform 0.25s ease; }
     .tl-card.expanded .tl-toggle svg { transform: rotate(180deg); }
 
     .tl-details {
-      max-height: 0; overflow: hidden; text-align: left;
-      transition: max-height 0.35s ease, margin-top 0.35s ease;
+      text-align: left;
     }
     .tl-card.expanded .tl-details { margin-top: 14px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .tl-card.expanded .tl-details { animation: detail-in 180ms ease-out; }
+      @keyframes detail-in { from { opacity: 0; transform: translateY(3px); } }
+    }
     .tl-details ul { padding-left: 18px; }
     .tl-details li { font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); margin-bottom: 7px; }
     .tl-details li::marker { color: var(--accent); }
@@ -219,11 +227,11 @@
     .tl-node:nth-child(odd) .tl-concurrent { text-align: right; }
     .tl-concurrent-label {
       font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
-      color: var(--text-tertiary); margin-bottom: 8px; font-family: 'Google Sans', sans-serif;
+      color: var(--text-tertiary); margin-bottom: 8px; font-family: var(--font-ui);
     }
     .tl-concurrent-item { font-size: 13px; line-height: 1.55; margin-bottom: 6px; }
     .tl-concurrent-item:last-child { margin-bottom: 0; }
-    .tl-concurrent-date { font-family: 'Roboto Mono', monospace; font-size: 11px; color: var(--text-tertiary); margin-right: 6px; }
+    .tl-concurrent-date { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); margin-right: 6px; }
     .tl-concurrent-title { font-weight: 500; color: var(--text); }
     .tl-concurrent-org { color: var(--text-secondary); }
 
@@ -384,7 +392,7 @@
     <div class="tl-intro">
       <div class="tl-eyebrow"><span class="pulse-dot"></span>&nbsp;Overview</div>
       <h1>The <span>journey</span> so far</h1>
-      <p>From Senior Product Manager building AI-native Customer Success software back to a math-obsessed school kid in Meerut — most recent first. Click any card to expand it.</p>
+      <p>From Senior Product Manager building AI-native Customer Success software back to a math-obsessed school kid in Meerut — most recent first. Use the filters to explore my career, education, and milestones.</p>
     </div>
 
     <!-- ─── Stats ─── -->
@@ -397,10 +405,10 @@
 
     <!-- ─── Filters ─── -->
     <div class="tl-filters" id="tl-filters">
-      <button class="tl-chip active" data-filter="all"><span class="dot" style="background:var(--text-tertiary)"></span> All</button>
-      <button class="tl-chip" data-filter="career"><span class="dot" style="color:var(--blue)"></span> Career</button>
-      <button class="tl-chip" data-filter="education"><span class="dot" style="color:var(--purple)"></span> Education</button>
-      <button class="tl-chip" data-filter="milestone"><span class="dot" style="color:var(--yellow)"></span> Milestones</button>
+      <button class="tl-chip active" data-filter="all" aria-pressed="true"><span class="dot" style="background:var(--text-tertiary)"></span> All</button>
+      <button class="tl-chip" data-filter="career" aria-pressed="false"><span class="dot" style="color:var(--blue)"></span> Career</button>
+      <button class="tl-chip" data-filter="education" aria-pressed="false"><span class="dot" style="color:var(--purple)"></span> Education</button>
+      <button class="tl-chip" data-filter="milestone" aria-pressed="false"><span class="dot" style="color:var(--yellow)"></span> Milestones</button>
     </div>
 
     <!-- ─── Timeline ─── -->
@@ -413,27 +421,20 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
         </div>
         <div class="tl-card">
-          <div class="tl-date">Mar 2025 &ndash; Present</div>
+          <div class="tl-date">2025 &ndash; Present</div>
           <div class="tl-tags"><span class="tl-tag tl-tag--career">Career</span><span class="tl-tag tl-tag--current"><span class="pulse-dot" style="width:5px;height:5px;"></span>&nbsp;Current</span></div>
-          <h3>Senior Product Manager</h3>
+          <h3>Senior Inbound Product Manager</h3>
           <div class="tl-org">ServiceNow</div>
-          <p class="tl-summary">Leading all AI features for Customer Success — a system of 19 agents that helped grow ACV ~75% annually and win 10+ competitive displacement deals against Gainsight and Totango.</p>
+          <p class="tl-summary">I lead product work in enterprise AI and customer success. I turn customer needs into requirements, work with design and engineering on delivery, and evaluate how people use the result.</p>
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
-              <li>Led all AI features for the Customer Success product, including AI agents that work on their own — these became a top reason customers chose us over Gainsight and Totango in 10+ competitive displacement deals, helping grow yearly contract revenue ~75% annually ($18M&rarr;$110M)</li>
-              <li>Set the product direction for a system of 19 AI agents covering 5 different workflows, replacing manual support work that took 200+ hours per week</li>
-              <li>Grew our premium subscription tier from 0 to 120 accounts by shipping AI features good enough that customers chose to pay more for them</li>
-              <li>Ran dual-track discovery alongside delivery — customer-time studies and usage telemetry feeding an opportunity-scored backlog, which is how automating renewal-risk reviews beat manual check-ins for the next quarter's roadmap slot</li>
-              <li>Used real usage data to decide that automating renewal-risk reviews mattered more than manual check-ins, cutting that workload by 40% (200+ hours/week) while still having a person review anything high-risk</li>
-              <li>Connected Customer Success tools with sales, order management, and release-planning systems, so teams could see a customer's full journey in one place instead of piecing it together across tools</li>
-              <li>Built a live dashboard system tracking product usage across 5 products and 500+ enterprise users</li>
-              <li>Led integrations with Salesforce, Microsoft Dynamics, and GenAI provider APIs, tripling how many other systems our product could connect to</li>
-              <li>Built data-access controls that only give people and AI agents the minimum access they need — this resolved security concerns that had been blocking deals with customers in regulated industries</li>
-              <li>Built, from scratch, an AI-powered operating system for how my team works — 30+ automated helpers, 70+ ready-made routines, and 40+ shortcuts that write product specs, summarize customer research, track plans, draft stakeholder updates, and check project health automatically instead of by hand</li>
-              <li>Shipped a steady stream of new Customer Success features across six releases — including a customizable success-plan tool, a way to map account relationships and timelines, risk visualization, more detailed admin controls, automatic meeting-note capture, and a major accessibility upgrade for users with visual impairments — while also strengthening security and compliance every release</li>
+              <li>Defined what makes an AI answer useful when information is incomplete.</li>
+              <li>Weighed the value of up-to-date information against the cost of generating a new answer.</li>
+              <li>Built adoption reporting to understand where people found ongoing value.</li>
+              <li>Created tools that help colleagues find and communicate product decisions.</li>
             </ul>
           </div>
         </div>
@@ -446,11 +447,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
         </div>
         <div class="tl-card">
-          <div class="tl-date">May 2023 &ndash; Feb 2025</div>
+          <div class="tl-date">May 2023 &ndash; 2025</div>
           <div class="tl-tags"><span class="tl-tag tl-tag--career">Career</span></div>
-          <h3>Product Manager</h3>
+          <h3>Inbound Product Manager</h3>
           <div class="tl-org">ServiceNow</div>
-          <p class="tl-summary">Built the Customer Success product from the ground up — tripled the customer base and cut onboarding time by 40%.</p>
+          <p class="tl-summary">Designed enterprise workflows that help teams onboard customers and understand their progress.</p>
           <div class="tl-concurrent">
             <div class="tl-concurrent-label">Alongside this role</div>
             <div class="tl-concurrent-item">
@@ -461,15 +462,8 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
-            <ul>
-              <li>Built the Customer Success product from the ground up, creating core workflows that 400+ enterprise accounts now use</li>
-              <li>Tripled the customer base (120&rarr;400 accounts) by fixing the top 5 gaps that were costing us deals, including a way to show customers the value they were getting and a tool that scores account health</li>
-              <li>Connected the Customer Success product with 3+ other platform tools, so customer data and activity could be tracked in one continuous view</li>
-              <li>Designed onboarding workflows that got new customers to their first value 40% faster, across 150+ implementation partners</li>
-              <li>Built data pipelines that process 100,000+ records a month, so large customers could onboard smoothly</li>
-              <li>Connected onboarding data with renewal data so problems could be caught earlier, improving customer retention revenue by 8 percentage points</li>
-            </ul>
+          <div class="tl-details" hidden>
+            <ul><li>Worked across product areas to make handoffs clearer for users.</li><li>Designed onboarding workflows and data imports for enterprise customers.</li></ul>
           </div>
         </div>
       </div>
@@ -488,7 +482,7 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
               <li>Designed B2B customer-onboarding workflows for the Expense Management platform, reducing support workload</li>
               <li>Built an interactive ROI calculator, increasing trial-conversion requests by 35%</li>
@@ -534,7 +528,7 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
               <li>Established the Business Analytics &amp; Insights department and built dashboards to track KPIs</li>
               <li>Designed and implemented analytics across two platforms — the Creator Tool and Creator webpages</li>
@@ -560,7 +554,7 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
               <li>Helped the organization make data-driven decisions that reduced risk in critical calls</li>
               <li>Tracked monthly and weekly lead-conversion and retention KPIs and recommended course of action</li>
@@ -584,7 +578,7 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
               <li>Volunteered to teach children from underprivileged backgrounds under the initiative "Koshish Ek Behtar Kal Ki"</li>
               <li>Helped the UPAY team raise ₹20K for the Reach &amp; Teach project</li>
@@ -607,7 +601,7 @@
           <button class="tl-toggle" type="button" aria-expanded="false">Show details
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="tl-details">
+          <div class="tl-details" hidden>
             <ul>
               <li>Ran simulations on fluidized beds using ANSYS Fluent under the guidance of Dr. R. K. Upadhyay</li>
               <li>Calibrated the fluidized-bed model against simulation data — an early lesson in rigorous, evidence-based troubleshooting</li>
@@ -648,14 +642,14 @@
 
     <!-- ─── CTA ─── -->
     <div class="tl-cta">
-      <h2 style="font-family:'Google Sans Display',sans-serif; font-weight:500; font-size:24px; margin-bottom:8px;">Want the fuller picture?</h2>
+      <h2 style="font-family: var(--font-display); font-weight:500; font-size:24px; margin-bottom:8px;">Want the fuller picture?</h2>
       <p style="color:var(--text-secondary); font-size:14px; line-height:1.6;">The Profile page covers skills, products, and achievements in depth — or grab the resume directly.</p>
       <div class="tl-cta-actions">
         <a href="/profile" class="io-btn io-btn--primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           View Profile
         </a>
-        <a href="/resources/Abhay.pdf" target="_blank" rel="noopener" class="io-btn io-btn--secondary">Resume (PDF)</a>
+        <a href="/resources/Abhay.pdf?v=20261221" download="Abhay-Tyagi-Resume.pdf" class="io-btn io-btn--secondary">Download résumé (PDF)</a>
       </div>
     </div>
 
@@ -679,15 +673,17 @@
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // --- Expand / collapse ---
-      document.querySelectorAll('.tl-toggle').forEach(btn => {
+      document.querySelectorAll('.tl-toggle').forEach((btn, index) => {
+        const card = btn.closest('.tl-card');
+        const details = card.querySelector('.tl-details');
+        details.id = 'career-details-' + index;
+        btn.setAttribute('aria-controls', details.id);
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const card = btn.closest('.tl-card');
-          const details = card.querySelector('.tl-details');
           const expanded = card.classList.toggle('expanded');
           btn.setAttribute('aria-expanded', expanded);
           btn.firstChild.textContent = expanded ? 'Hide details ' : 'Show details ';
-          details.style.maxHeight = expanded ? details.scrollHeight + 'px' : '0px';
+          details.hidden = !expanded;
         });
       });
       // clicking anywhere on a card with details also toggles
@@ -727,17 +723,20 @@
       window.addEventListener('scroll', updateSpine, { passive: true });
       window.addEventListener('resize', updateSpine);
 
-      // --- Filter chips (dim, don't remove — keeps spine continuous) ---
+      // Show entries in the selected category.
       const chips = document.querySelectorAll('.tl-chip');
       chips.forEach(chip => {
         chip.addEventListener('click', () => {
-          chips.forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
+          chips.forEach(c => {
+            c.classList.toggle('active', c === chip);
+            c.setAttribute('aria-pressed', String(c === chip));
+          });
           const filter = chip.dataset.filter;
           nodes.forEach(n => {
             const match = filter === 'all' || n.dataset.category === filter;
-            n.classList.toggle('tl-dim', !match);
+            n.hidden = !match;
           });
+          updateSpine();
         });
       });
 

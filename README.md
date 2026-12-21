@@ -2,7 +2,7 @@
 
 Personal brand portfolio by **Abhay Tyagi** — Senior Product Manager at ServiceNow, building AI-powered Customer Success.
 
-A multi-page static site showcasing my profile, AI-native PM operating system (built with Claude Code), proof-of-value case studies, and strategic playbook. Dark/light theme, zero dependencies, warm terracotta design system.
+A multi-page static site showcasing my profile, AI-native PM operating system (built with Claude Code), proof-of-value case studies, and strategic playbook. Dark/light theme, zero dependencies, blue design system.
 
 ---
 
@@ -10,15 +10,15 @@ A multi-page static site showcasing my profile, AI-native PM operating system (b
 
 | Page | Route | Description |
 |------|-------|-------------|
-| **Home** | `/` | Full-screen hero, explore cards, key metrics, Substack CTA |
+| **Home** | `/` | Personal introduction, selected product work, explore cards, Substack CTA |
 | **Profile** | `/profile` | Career timeline, skills, products, certifications, education, achievements |
-| **Powered by Claude Code** | `/claude-code` | 8 custom skills, 2 agents, 7 hooks, 4 MCP integrations — my AI-native PM OS |
+| **Powered by Claude Code** | `/claude-code` | Using Claude Code on independent projects |
 | **Proof of Value** | `/proof-of-value` | Hub for 10 strategic PM skills with bento grid (9 active, 1 watching) |
-| **Platform Thinking** | `/proof-of-value/platform-thinking` | Team-wide operating system architecture case study |
+| **Platform Thinking** | `/proof-of-value/platform-thinking` | Public team workspace template |
 | **Agent Governance** | `/proof-of-value/agent-governance` | Multi-agent AI system governance case study |
 | **Domain Expertise** | `/proof-of-value/domain-expertise` | Cross-product domain knowledge case study |
 | **Reusable Architecture** | `/proof-of-value/reusable-architecture` | Scalable, reusable product architecture case study |
-| **Outcome Stories** | `/proof-of-value/outcome-stories` | Measurable delivery-outcome case study |
+| **Delivery Discipline** | `/proof-of-value/delivery-discipline` | Measurable delivery-outcome case study |
 | **Stakeholder Management** | `/proof-of-value/stakeholder-management` | Audience-aware comms & ceremony case study |
 | **Pricing Strategy** | `/proof-of-value/pricing-strategy` | GenAI compute-cost architecture case study |
 | **Playbook** | `/playbook` | AI PM Strategic Playbook dashboard |
@@ -26,12 +26,9 @@ A multi-page static site showcasing my profile, AI-native PM operating system (b
 
 ---
 
-## Key Metrics
+## Portfolio evidence
 
-- **290%** product ACV growth during my tenure ($18M → $70M)
-- **19** AI agents built across 5 workflows
-- **0 → 120** enterprise Plus tier upgrades
-- **380+** enterprise accounts on the platform
+The portfolio illustrates product decisions with fictional examples and links to independent projects. The public downloads and images are listed in public-files.js.
 
 ---
 
@@ -39,9 +36,9 @@ A multi-page static site showcasing my profile, AI-native PM operating system (b
 
 - **HTML / CSS / JS** — vanilla, zero external dependencies
 - **Node.js** — lightweight server with clean URL routing (no frameworks, no npm packages)
-- **Inter** — Google Fonts for typography
+- **Typography** — Google Sans Text for body copy, Google Sans Display for headings, Google Sans for controls, and Roboto Mono for code
 - **Dark mode** — built-in theme toggle with `localStorage` persistence
-- **Design system** — warm terracotta accent (#d97757), CSS custom properties, responsive breakpoints
+- **Design system** — shared blue accent (#1a73e8 in light mode), CSS custom properties, responsive breakpoints
 
 ---
 
@@ -115,9 +112,9 @@ No `npm install` required — the server uses only Node.js built-in modules (`ht
 
 This site works with virtually any hosting option:
 
-- **Static hosts** (Vercel, Netlify, Cloudflare Pages) — deploy the HTML files directly with rewrite rules to map clean URLs to their `.html` files.
+- **Static hosts** (Vercel, Netlify, Cloudflare Pages) — run `node build.js` and deploy only `dist/`.
 - **Node.js hosts** (Railway, Render, Fly.io) — run `node server.js` as the start command. The built-in server handles routing on port 3000.
-- **Any web server** (Nginx, Apache, Caddy) — serve the directory as static files with appropriate rewrite rules.
+- **Any web server** (Nginx, Apache, Caddy) — serve the generated `dist/` directory as static files with appropriate rewrite rules.
 
 ---
 

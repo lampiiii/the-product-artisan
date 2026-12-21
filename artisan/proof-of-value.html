@@ -22,30 +22,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proof of Value — Abhay Tyagi | The Product Artisan</title>
-  <meta name="description" content="10 strategic PM skills, each marked Active only when demonstrated through shipped work — from agent governance to pricing strategy.">
+  <meta name="description" content="Ten product skills illustrated through independent projects and examples of product decisions.">
   <meta property="og:title" content="Proof of Value — Abhay Tyagi">
-  <meta property="og:description" content="10 strategic PM skills, each marked Active only when demonstrated through shipped work — from agent governance to pricing strategy.">
+  <meta property="og:description" content="Ten product skills illustrated through independent projects and examples of product decisions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/proof-of-value">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Proof of Value — Abhay Tyagi">
-  <meta name="twitter:description" content="10 strategic PM skills, each marked Active only when demonstrated through shipped work — from agent governance to pricing strategy.">
+  <meta name="twitter:description" content="Ten product skills illustrated through independent projects and examples of product decisions.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
-    /* Page-specific: extra variables not in shared.css */
-    :root {
-      --shadow-md: 0 8px 24px rgba(19,19,20,0.08), 0 4px 8px rgba(19,19,20,0.04);
-    }
-    [data-theme="dark"] {
-      --shadow-md: 0 8px 24px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
-    }
-
     body { overflow-x: hidden; }
 
     /* --- Page --- */
@@ -153,7 +148,7 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--accent);
-      font-family: 'Google Sans', sans-serif;
+      font-family: var(--font-ui);
       white-space: nowrap;
     }
     .metrics-strip-label {
@@ -192,7 +187,7 @@
     .radar-panel-title {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 15px; font-weight: 600; color: var(--text);
-      font-family: 'Google Sans', sans-serif;
+      font-family: var(--font-ui);
     }
     .radar-panel-sub { margin-top: 6px; font-size: 13px; color: var(--text-tertiary); }
     .radar-chart-wrap { position: relative; display: flex; justify-content: center; }
@@ -218,7 +213,7 @@
       transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1), r 0.15s ease;
     }
     .radar-panel.in-view .radar-point { opacity: 1; transform: scale(1); }
-    .radar-point:hover, .radar-point:focus {
+    .radar-point:hover, .radar-svg a:focus-visible .radar-point {
       r: 8;
       fill: var(--point-color, var(--accent));
       outline: none;
@@ -226,7 +221,7 @@
     }
     .radar-label {
       font-size: 11.5px; font-weight: 600; fill: var(--text-secondary);
-      font-family: 'Google Sans', sans-serif;
+      font-family: var(--font-ui);
       opacity: 0; transition: opacity 0.4s ease, fill 0.15s ease;
       cursor: pointer;
     }
@@ -269,7 +264,7 @@
 
     /* --- Card Modal --- */
     .card-modal-overlay {
-      position: fixed; inset: 0; z-index: 200;
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; color: var(--text);
       background: rgba(0,0,0,0.6);
       backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center;
@@ -277,7 +272,9 @@
       opacity: 0; visibility: hidden;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
-    .card-modal-overlay.open { opacity: 1; visibility: visible; }
+    .card-modal-overlay:not([open]) { display: none; }
+    .card-modal-overlay[open] { opacity: 1; visibility: visible; }
+    .card-modal-overlay::backdrop { background: transparent; }
     .card-modal {
       background: var(--surface-card);
       border: 1px solid var(--border-strong);
@@ -286,10 +283,11 @@
       width: 100%; max-width: 1296px; height: 85vh;
       display: flex; flex-direction: column;
       overflow: hidden;
-      transform: translateY(12px) scale(0.98);
-      transition: transform 0.22s cubic-bezier(0.22,1,0.36,1);
     }
-    .card-modal-overlay.open .card-modal { transform: translateY(0) scale(1); }
+    @media (prefers-reduced-motion: no-preference) {
+      .card-modal-overlay[open] .card-modal { animation: dialog-in 180ms ease-out; }
+      @keyframes dialog-in { from { opacity: 0; transform: translateY(3px); } }
+    }
     .card-modal-head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--border);
@@ -369,11 +367,10 @@
 
     /* --- Watching Card --- */
     .card--watching {
-      opacity: 0.5;
-      cursor: default;
+      text-decoration: none; color: inherit; cursor: pointer;
     }
     .card--watching:hover {
-      opacity: 0.65;
+      border-color: var(--accent);
     }
 
     /* --- Card Icon --- */
@@ -464,9 +461,7 @@
       color: var(--text-tertiary);
       opacity: 0.7;
     }
-    /* Page-specific footer overrides */
-    footer { padding: 20px 48px; background: var(--surface); }
-    .footer-inner { max-width: 1280px; }
+
 
     @media (max-width: 1100px) {
       .bento { grid-template-columns: repeat(3, 1fr); }
@@ -477,7 +472,7 @@
       .bento { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .card { padding: 18px; }
       .page-footer-quote { padding: 20px; }
-      footer { padding: 20px; }
+
       .progress-bar-wrap { width: 120px; }
     }
     @media (max-width: 500px) {
@@ -616,7 +611,7 @@
         <div class="page-title-group">
           <div class="page-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Evidence, Not Claims
+            Product practice
           </div>
           <h1 class="page-title"><span>Proof</span> of Value</h1>
         </div>
@@ -633,20 +628,16 @@
     <div class="metrics-strip">
       <div class="metrics-strip-inner">
         <div class="metrics-strip-item">
-          <span class="metrics-strip-value">~75%</span>
-          <span class="metrics-strip-label">Avg. Annual ARR Growth</span>
+          <span class="metrics-strip-value">Design</span><span class="metrics-strip-label">AI-assisted workflows</span>
         </div>
         <div class="metrics-strip-item">
-          <span class="metrics-strip-value">19</span>
-          <span class="metrics-strip-label">AI Agents Built</span>
+          <span class="metrics-strip-value">Test</span><span class="metrics-strip-label">Quality and trust</span>
         </div>
         <div class="metrics-strip-item">
-          <span class="metrics-strip-value">400+</span>
-          <span class="metrics-strip-label">Enterprise Accounts</span>
+          <span class="metrics-strip-value">Measure</span><span class="metrics-strip-label">Product adoption</span>
         </div>
         <div class="metrics-strip-item">
-          <span class="metrics-strip-value">0→120</span>
-          <span class="metrics-strip-label">Premium-Tier Upgrades Driven by AI</span>
+          <span class="metrics-strip-value">Build</span><span class="metrics-strip-label">Independent projects</span>
         </div>
       </div>
     </div>
@@ -656,11 +647,11 @@
       <div class="radar-panel">
         <div class="radar-panel-head">
           <div class="radar-panel-title"><span class="pulse-dot"></span> Capability Radar</div>
-          <p class="radar-panel-sub">10 dimensions, benchmarked against standard industry maturity models for each — nothing scored as fully mastered. Hover or tap a point for the evidence.</p>
+          <p class="radar-panel-sub">My assessment of ten product skills. Select a point to explore the example.</p>
         </div>
         <div class="radar-chart-wrap">
-          <svg class="radar-svg" viewBox="0 0 520 520" role="img" aria-labelledby="radar-title">
-            <title id="radar-title">Radar chart showing proof-of-value depth across 10 dimensions, benchmarked against industry maturity models</title>
+          <svg class="radar-svg" viewBox="0 0 520 520" role="group" aria-labelledby="radar-title">
+            <title id="radar-title">Self-assessment across ten product skills</title>
             <defs>
               <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" style="stop-color:var(--accent);stop-opacity:0.55"/>
@@ -671,7 +662,6 @@
             <g id="radar-spokes"></g>
             <polygon id="radar-shape" class="radar-shape"></polygon>
             <g id="radar-points"></g>
-            <g id="radar-labels"></g>
           </svg>
           <div class="radar-tooltip" id="radar-tooltip"></div>
         </div>
@@ -689,10 +679,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
           </div>
           <div class="card-name">Platform Thinking</div>
-          <div class="card-desc">One consistent operating system across 5 product lines, with a single source of truth per feature.</div>
+          <div class="card-desc">How the public Team Operating System template makes a decision easy to find.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">Team OS</div>
+            <div class="card-items">Public template</div>
           </div>
         </a>
 
@@ -703,10 +693,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 12 15 16 10"/></svg>
           </div>
           <div class="card-name">Agent Governance</div>
-          <div class="card-desc">Mandatory human sign-off on access, enforced across ~70 registered AI capabilities.</div>
+          <div class="card-desc">Give the user a chance to correct an AI-generated entry before saving it.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">~70 capabilities</div>
+            <div class="card-items">Recomp</div>
           </div>
         </a>
 
@@ -717,10 +707,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
           </div>
           <div class="card-name">Pricing Strategy</div>
-          <div class="card-desc">AI usage costs treated as a real expense — cached results reused, not regenerated.</div>
+          <div class="card-desc">When is a fresh AI answer worth the cost of generating it?</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">2 cadence models</div>
+            <div class="card-items">Cost and value</div>
           </div>
         </a>
 
@@ -731,10 +721,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           </div>
           <div class="card-name">Domain Expertise</div>
-          <div class="card-desc">Deep, documented product knowledge spanning 5 product lines and 100+ tracked features.</div>
+          <div class="card-desc">A fictional shared room illustrates the difference between using something and owning the bill.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">100+ features</div>
+            <div class="card-items">Worked example</div>
           </div>
         </a>
 
@@ -745,10 +735,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           </div>
           <div class="card-name">Delivery Discipline</div>
-          <div class="card-desc">Delivery risk flagged early; release notes limited to work confirmed shipped.</div>
+          <div class="card-desc">Write a release promise that someone can check by using the product.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">70+ shipped</div>
+            <div class="card-items">Offer comparison</div>
           </div>
         </a>
 
@@ -759,10 +749,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
           </div>
           <div class="card-name">Stakeholder Management</div>
-          <div class="card-desc">Audience-specific updates with human review, for an 80+ person team.</div>
+          <div class="card-desc">Turn the same product decision into a useful handoff for two different readers.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">80+ people</div>
+            <div class="card-items">Communication</div>
           </div>
         </a>
 
@@ -794,20 +784,11 @@
           </div>
         </a>
 
-        <!-- 9. Navigating Ambiguity — WATCHING (one small in-repo example, not yet a full case study) -->
-        <div class="card card--watching">
-          <div class="card-icon card-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          </div>
+        <a href="/proof-of-value/domain-expertise#shared-deployment" class="card card--watching">
           <div class="card-name">Navigating Ambiguity</div>
-          <div class="card-desc">Structured judgment calls happen regularly; so far only a single documented infra tradeoff backs this, not yet a full case study.</div>
-          <div class="card-footer">
-            <div class="card-status card-status--watching"><span class="card-dot"></span> Watching</div>
-            <div class="card-lock" title="Thin evidence so far">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-            </div>
-          </div>
-        </div>
+          <div class="card-desc">What would you ask before assigning an expense when two people use the same space?</div>
+          <div class="card-footer"><span class="card-status">Design example</span><span class="card-items">Explore the example ↗</span></div>
+        </a>
 
         <!-- 10. Reusable Architecture — ACTIVE -->
         <a href="/proof-of-value/reusable-architecture" class="card card--active">
@@ -816,10 +797,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           </div>
           <div class="card-name">Reusable Architecture</div>
-          <div class="card-desc">One framework for tracking every feature, reused across all product lines.</div>
+          <div class="card-desc">A public template for documenting a decision and handing it to the next contributor.</div>
           <div class="card-footer">
             <div class="card-status card-status--active"><span class="card-dot"></span> Active</div>
-            <div class="card-items">Team OS</div>
+            <div class="card-items">Public template</div>
           </div>
         </a>
 
@@ -827,8 +808,8 @@
     </div>
 
     <!-- --- Card Modal --- -->
-    <div class="card-modal-overlay" id="card-modal-overlay">
-      <div class="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <dialog class="card-modal-overlay" id="card-modal-overlay" aria-labelledby="card-modal-title">
+      <div class="card-modal">
         <div class="card-modal-head">
           <div class="card-modal-head-title" id="card-modal-title"></div>
           <button type="button" class="card-modal-close" id="card-modal-close" aria-label="Close">
@@ -837,12 +818,12 @@
         </div>
         <div class="card-modal-body" id="card-modal-body"></div>
       </div>
-    </div>
+    </dialog>
 
     <!-- --- Quote Strip --- -->
     <div class="page-footer-quote">
-      <p>"A skill goes Active on this page only when there's shipped work behind it — every claim traces to something real."</p>
-      <div class="auto-note">This page updates automatically as new skills are demonstrated through daily work.</div>
+      <p>These examples show how I approach decisions across product design, delivery, and measurement.</p>
+      <div class="auto-note"></div>
     </div>
 
     <footer>
@@ -875,16 +856,16 @@
       if (!svg) return;
 
       const factors = [
-        { name: 'Platform Thinking',    desc: 'Integrated tier — one system across 5 product lines, not yet an org-wide strategic layer.', color: 'var(--blue)',   value: 0.82, status: 'active' },
-        { name: 'Agent Governance',     desc: 'Managed tier — ~70 registered AI capabilities with human sign-off, no external audit board yet.', color: 'var(--red)',    value: 0.65, status: 'active' },
-        { name: 'Pricing Strategy',     desc: 'Stage 2 SaaS pricing maturity — cost-aware cadence models, no willingness-to-pay research yet.', color: 'var(--green)',  value: 0.55, status: 'active' },
-        { name: 'Domain Expertise',     desc: 'Deep but scoped — 5 product lines and 100+ tracked features within one company’s suite.', color: 'var(--purple)', value: 0.8, status: 'active' },
-        { name: 'Delivery Discipline',  desc: 'Consistent execution — 70+ features shipped, risk flagged early across six releases.', color: 'var(--accent)', value: 0.78, status: 'active' },
-        { name: 'Stakeholder Management', desc: 'One org proven — repeatable process for an 80+ person team, not yet cross-company.', color: 'var(--blue)',   value: 0.72, status: 'active' },
+        { name: 'Platform Thinking',    desc: 'How the public Team Operating System template makes a decision easy to find.', color: 'var(--blue)',   value: 0.82, status: 'active' },
+        { name: 'Agent Governance',     desc: 'Give the user a chance to correct an AI-generated entry before saving it.', color: 'var(--red)',    value: 0.65, status: 'active' },
+        { name: 'Pricing Strategy',     desc: 'When is a fresh AI answer worth the cost of generating it?', color: 'var(--green)',  value: 0.55, status: 'active' },
+        { name: 'Domain Expertise',     desc: 'A fictional shared room illustrates the difference between using something and owning the bill.', color: 'var(--purple)', value: 0.8, status: 'active' },
+        { name: 'Delivery Discipline',  desc: 'Write a release promise that someone can check by using the product.', color: 'var(--accent)', value: 0.78, status: 'active' },
+        { name: 'Stakeholder Management', desc: 'Turn the same product decision into a useful handoff for two different readers.', color: 'var(--blue)',   value: 0.72, status: 'active' },
         { name: 'Design Thinking',      desc: 'Early tier — one shipped feature designed around real user error cases, not yet a pattern across products.', color: 'var(--yellow)', value: 0.58, status: 'active' },
-        { name: 'Ethical AI',           desc: 'Early tier — minimum-necessary access shipped in both day-job and personal code, no formal review board yet.', color: 'var(--purple)', value: 0.56, status: 'active' },
-        { name: 'Navigating Ambiguity', desc: 'Early stage — one documented infra tradeoff so far, not yet a dedicated case study.', color: 'var(--green)', value: 0.52, status: 'watching' },
-        { name: 'Reusable Architecture',desc: 'Broadly reused — one team OS spanning every product line, dozens of agents and skills.', color: 'var(--yellow)', value: 0.85, status: 'active' },
+        { name: 'Ethical AI',           desc: 'In Recomp, a person reviews each AI-derived entry before saving.', color: 'var(--purple)', value: 0.56, status: 'active' },
+        { name: 'Navigating Ambiguity', desc: 'What would you ask before assigning an expense when two people use the same space?', color: 'var(--green)', value: 0.52, status: 'watching' },
+        { name: 'Reusable Architecture',desc: 'A public template for documenting a decision and handing it to the next contributor.', color: 'var(--yellow)', value: 0.85, status: 'active' },
       ];
 
       const NS = 'http://www.w3.org/2000/svg';
@@ -914,12 +895,11 @@
       shape.setAttribute('points', factors.map((f, i) => pt(i, R * f.value).join(',')).join(' '));
 
       const pointsG = svg.querySelector('#radar-points');
-      const labelsG = svg.querySelector('#radar-labels');
       const tooltip = document.getElementById('radar-tooltip');
       const cards = document.querySelectorAll('.bento > .card');
 
       function showTooltip(f, anchorEl) {
-        const statusLabel = f.status === 'active' ? 'Active' : 'Watching';
+        const statusLabel = f.status === 'active' ? 'Active' : 'Design example';
         tooltip.innerHTML = `
           <div class="radar-tooltip-head">
             <strong>${f.name}</strong>
@@ -950,8 +930,6 @@
         dot.setAttribute('class', 'radar-point');
         dot.style.setProperty('--point-color', f.color);
         dot.style.transitionDelay = `${i * 45}ms`;
-        dot.setAttribute('tabindex', '0');
-        pointsG.appendChild(dot);
 
         const [lx, ly] = pt(i, R + 38);
         const text = document.createElementNS(NS, 'text');
@@ -961,20 +939,19 @@
         text.setAttribute('dominant-baseline', ly > cy + 60 ? 'hanging' : ly < cy - 60 ? 'auto' : 'middle');
         text.textContent = f.name;
         text.style.transitionDelay = `${i * 45}ms`;
-        text.setAttribute('tabindex', '0');
-        labelsG.appendChild(text);
-
         const card = cards[i];
-        const highlight = () => { showTooltip(f, dot); card && card.classList.add('card--linked'); };
-        const unhighlight = () => { hideTooltip(); card && card.classList.remove('card--linked'); };
-        [dot, text].forEach(el => {
-          el.addEventListener('mouseenter', highlight);
-          el.addEventListener('mouseleave', unhighlight);
-          el.addEventListener('focus', highlight);
-          el.addEventListener('blur', unhighlight);
-          el.addEventListener('click', () => card && card.scrollIntoView({ behavior: 'smooth', block: 'center' }));
-          el.style.cursor = 'pointer';
-        });
+        const link = document.createElementNS(NS, 'a');
+        link.setAttribute('href', card.getAttribute('href'));
+        link.setAttribute('aria-label', 'Read ' + f.name);
+        link.append(dot, text);
+        pointsG.append(link);
+        const highlight = () => { showTooltip(f, dot); card.classList.add('card--linked'); };
+        const unhighlight = () => { hideTooltip(); card.classList.remove('card--linked'); };
+        link.addEventListener('mouseenter', highlight);
+        link.addEventListener('mouseleave', unhighlight);
+        link.addEventListener('focus', highlight);
+        link.addEventListener('blur', unhighlight);
+        link.addEventListener('keydown', e => { if (e.key === 'Escape') unhighlight(); });
       });
 
       // Draw-in animation + stagger, once the panel enters view
@@ -1010,8 +987,6 @@
       const closeBtn = document.getElementById('card-modal-close');
       const cards = document.querySelectorAll('.bento > .card.card--active');
       const pageCache = new Map();
-      const injectedStyles = new Set();
-      let lastFocused = null;
       let requestToken = 0;
 
       function renderSimpleCard(card) {
@@ -1046,23 +1021,15 @@
             if (!data.html) throw new Error('No .page content found');
             pageCache.set(src, data);
           }
-          if (token !== requestToken) return; // a newer card was opened meanwhile
-
-          if (!injectedStyles.has(src)) {
-            const styleTag = document.createElement('style');
-            styleTag.textContent = data.styles;
-            styleTag.dataset.povSource = src;
-            document.head.appendChild(styleTag);
-            injectedStyles.add(src);
-          }
+          if (token !== requestToken || !overlay.open) return;
 
           modalBody.innerHTML = `
-            <a class="card-modal-link" href="${prettyHref}" target="_blank" rel="noopener" style="margin-bottom:16px;">
-              Open as full page ↗
-            </a>
-            ${data.html}`;
+            <a class="card-modal-link" href="${prettyHref}" style="margin-bottom:16px;">Open full case study →</a>
+            <div class="case-reader"></div>`;
+          const reader = modalBody.querySelector('.case-reader').attachShadow({ mode: 'open' });
+          reader.innerHTML = `<link rel="stylesheet" href="/assets/css/shared.css"><style>${data.styles}</style>${data.html}`;
         } catch (err) {
-          if (token !== requestToken) return;
+          if (token !== requestToken || !overlay.open) return;
           modalBody.innerHTML = `<p class="card-modal-desc">Couldn’t load this case study (${err.message}). <a class="card-modal-link" href="${prettyHref}">Open it directly ↗</a></p>`;
         }
       }
@@ -1074,7 +1041,7 @@
         const name = card.querySelector('.card-name')?.textContent || '';
 
         modalTitle.innerHTML = `${iconHtml}<span>${name}</span>`;
-        modalBody.className = 'card-modal-body';
+        overlay.showModal();
 
         if (src) {
           renderCaseStudy(src, href);
@@ -1082,32 +1049,26 @@
           renderSimpleCard(card);
         }
 
-        lastFocused = document.activeElement;
-        overlay.classList.add('open');
         document.body.style.overflow = 'hidden';
         closeBtn.focus();
       }
 
-      function closeModal() {
-        overlay.classList.remove('open');
+      overlay.addEventListener('close', () => {
         document.body.style.overflow = '';
-        modalBody.innerHTML = '';
-        if (lastFocused) lastFocused.focus();
-      }
+        modalBody.replaceChildren();
+      });
 
       cards.forEach(card => {
         card.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
           openModal(card);
         });
       });
 
-      closeBtn.addEventListener('click', closeModal);
+      closeBtn.addEventListener('click', () => overlay.close());
       overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+        if (e.target === overlay) overlay.close();
       });
     })();
   </script>

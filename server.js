@@ -3,8 +3,9 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 const DIR = __dirname;
+const publicAssets = new Set(require('./public-files').map(name => '/' + name));
 
 const MIME = {
   '.html': 'text/html',
@@ -60,15 +61,13 @@ const server = http.createServer((req, res) => {
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
 
   // Route-based pages
-  if (ROUTES[pathname]) {
+  if (Object.hasOwn(ROUTES, pathname)) {
     const file = path.join(DIR, ROUTES[pathname]);
     return serveFile(res, file, '.html');
   }
 
-  // Static files (resources, styles)
-  const safePath = path.join(DIR, pathname);
-  if (safePath.startsWith(DIR) && fs.existsSync(safePath) && fs.statSync(safePath).isFile()) {
-    return serveFile(res, safePath, path.extname(safePath));
+  if (publicAssets.has(pathname)) {
+    return serveFile(res, path.join(DIR, pathname), path.extname(pathname));
   }
 
   // 404 — serve styled page
@@ -85,6 +84,7 @@ function serveFile(res, filePath, ext, statusCode = 200) {
     const content = fs.readFileSync(filePath);
     res.writeHead(statusCode, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
+      ...(filePath === path.join(DIR, 'resources/Abhay.pdf') ? { 'Cache-Control': 'no-cache' } : {}),
       ...SECURITY_HEADERS,
     });
     res.end(content);

@@ -22,45 +22,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profile — Abhay Tyagi | The Product Artisan</title>
-  <meta name="description" content="Abhay Tyagi — Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Experience, skills, education, and achievements.">
+  <meta name="description" content="I lead product work in enterprise AI and customer success. I turn customer needs into requirements, work with design and engineering on delivery, and evaluate how people use the result.">
   <meta property="og:title" content="Profile — Abhay Tyagi">
-  <meta property="og:description" content="Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Experience, skills, education, and achievements.">
+  <meta property="og:description" content="I lead product work in enterprise AI and customer success. I turn customer needs into requirements, work with design and engineering on delivery, and evaluate how people use the result.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/profile">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Profile — Abhay Tyagi">
-  <meta name="twitter:description" content="Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Experience, skills, education, and achievements.">
+  <meta name="twitter:description" content="I lead product work in enterprise AI and customer success. I turn customer needs into requirements, work with design and engineering on delivery, and evaluate how people use the result.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
-    /* Page-specific: alias --blue to the site's accent tokens (already theme-aware) */
-    :root {
-      --blue: var(--accent);
-      --blue-hover: var(--accent-hover);
-      --blue-bg: var(--accent-bg);
-      --shadow-md: 0 4px 6px rgba(19,19,20,0.07), 0 2px 4px rgba(19,19,20,0.06);
-      --sidebar-width: 260px;
-    }
-    [data-theme="dark"] {
-      --shadow-md: 0 4px 6px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.2);
-    }
-
-    .nav-icon-btn { transition: background 0.2s, color 0.2s, border-color 0.2s; }
-    .nav-logo-text { letter-spacing: 0; }
-    .nav-logo-mark { background: var(--grad-spectrum); }
-    .nav-link--primary { background: var(--blue); }
-    .nav-link--primary:hover { background: var(--blue-hover); }
-
-    /* Page-specific footer overrides */
-    footer { padding: 24px; }
-    .footer-inner { max-width: 1360px; }
-    .footer-links a:hover { color: var(--blue); }
-
     /* ─── Profile Layout ─── */
     .profile-layout {
       margin-top: var(--nav-height);
@@ -259,8 +239,8 @@
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
     .btn svg { width: 16px; height: 16px; }
-    .btn--primary { background: var(--blue); color: #fff; }
-    .btn--primary:hover { background: var(--blue-hover); }
+    .btn--primary { background: var(--blue); color: var(--on-accent); }
+    .btn--primary:hover { background: var(--accent-hover); }
     .btn--ghost { background: var(--surface-card); border: 1px solid var(--border-strong); color: var(--text); }
     .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
 
@@ -412,8 +392,8 @@
     <!-- ─── Hero ─── -->
     <div class="hero">
       <div class="hero-badge">Profile</div>
-      <h1>Senior PM building AI my <span>team actually runs on</span></h1>
-      <p>I design and ship the AI agents, GenAI features, and automation systems inside a global enterprise Customer Success product — and a growing personal AI operating system that runs my own work too.</p>
+      <h1>Building AI for <span>customer-facing teams</span></h1>
+      <p>I’m a product manager with a background in analytics. I care about what people can do with an AI answer, especially when the information behind it is incomplete.</p>
     </div>
 
     <div class="profile-bento">
@@ -438,58 +418,39 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4H2v2h20V4zM2 8h20v2H2V8zM2 14h20l-10 8L2 14z"/></svg>
               Substack
             </a>
-            <a class="contact-chip" href="/resources/Abhay.pdf" target="_blank" rel="noopener">
+            <a class="contact-chip" href="/resources/Abhay.pdf?v=20261221" download="Abhay-Tyagi-Resume.pdf">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Resume (PDF)
+              Download résumé (PDF)
             </a>
+            <button type="button" class="contact-chip" id="share-profile">Share profile</button>
+            <span id="share-status" role="status"></span>
           </div>
         </div>
       </div>
 
       <!-- Stats -->
-      <div class="stats">
-        <div class="stat"><div class="num">~75%/yr</div><div class="lbl">Average annual growth in yearly contract revenue ($18M→$110M)</div></div>
-        <div class="stat"><div class="num">19</div><div class="lbl">AI agents built</div></div>
-        <div class="stat"><div class="num">0→120</div><div class="lbl">Premium-tier upgrades driven by AI</div></div>
-        <div class="stat"><div class="num">400+</div><div class="lbl">Enterprise accounts</div></div>
-      </div>
+      <div class="stats"><div class="stat"><div class="num">Design</div><div class="lbl">AI-assisted workflows</div></div><div class="stat"><div class="num">Test</div><div class="lbl">Quality and trust</div></div><div class="stat"><div class="num">Measure</div><div class="lbl">Product adoption</div></div><div class="stat"><div class="num">Build</div><div class="lbl">Independent projects</div></div></div>
 
       <!-- About -->
       <div class="tile span-2">
         <div class="eyebrow">About</div>
         <div class="tile-title">Who I am</div>
-        <p>Senior Product Manager with <strong>5+ years</strong> in B2B enterprise software and <strong>8 years</strong> in software overall. At <strong>ServiceNow</strong>, a Fortune 500 enterprise software company, I lead all AI features — including AI agents that work on their own — for the Customer Success product, used by <strong>400+ enterprise accounts</strong> across regulated industries.</p>
-        <p>I built a system of <strong>19 AI agents</strong> that helped win <strong>10+ competitive displacement deals</strong> against Gainsight and Totango, while the product's yearly contract revenue grew from <strong>$18M to $110M</strong>. I also grew our premium subscription tier from <strong>0 to 120 paying accounts</strong> by pricing and packaging AI features customers chose to pay more for.</p>
-        <p>Day to day that means dual-track discovery, opportunity scoring against a multi-quarter roadmap, OKRs that survive executive review, and PRDs that hold up when engineering, security, and go-to-market all read the same document.</p>
+        <p>I lead product work in enterprise AI and customer success. I turn customer needs into requirements, work with design and engineering on delivery, and evaluate how people use the result.</p><p>The examples below show how I think about an AI suggestion and what counts as meaningful product use. <a href="/case-studies/case-study-1">Read the meeting-prep case.</a> · <a href="/metrics-dashboard">Explore the adoption example.</a></p><p>Day to day that means dual-track discovery, opportunity scoring against a multi-quarter roadmap, OKRs that survive executive review, and PRDs that hold up when engineering, security, and go-to-market all read the same document.</p>
         <p>Before product management, I built data pipelines at a Y Combinator-backed startup and started my career in analytics and business operations. I work best where AI, data, and enterprise software meet. I hold an <strong>MBA from IIM</strong> and a <strong>B.Tech from IET Lucknow</strong>.</p>
       </div>
 
-      <!-- Launch cadence -->
       <div class="tile span-2">
-        <div class="eyebrow">Momentum</div>
-        <div class="tile-title sm">From 1 pilot to a 19-agent system</div>
-        <p>Launch cadence since the first agent shipped in February 2025.</p>
-        <div class="bar-chart">
-          <div class="bar-col"><div class="bar-value">2</div><div class="bar" style="height:44px"></div><div class="bar-label">Feb '25</div></div>
-          <div class="bar-col"><div class="bar-value">2</div><div class="bar" style="height:44px"></div><div class="bar-label">Aug '25</div></div>
-          <div class="bar-col"><div class="bar-value">1</div><div class="bar" style="height:22px"></div><div class="bar-label">Jan '26</div></div>
-          <div class="bar-col"><div class="bar-value">5</div><div class="bar" style="height:110px"></div><div class="bar-label">Mar '26</div></div>
-          <div class="bar-col"><div class="bar-value">5</div><div class="bar planned" style="height:110px"></div><div class="bar-label">Aug '26</div></div>
-          <div class="bar-col"><div class="bar-value">4</div><div class="bar planned" style="height:88px"></div><div class="bar-label">Sep '26</div></div>
-        </div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="legend-swatch"></span>Shipped</span>
-          <span class="legend-item"><span class="legend-swatch planned"></span>Planned</span>
-        </div>
+        <div class="eyebrow">Product practice</div><div class="tile-title sm">From a question to a requirement</div>
+        <p>I start with a decision someone needs to make. Then I ask what information they already have, where they hesitate, and what they would want to check before acting.</p>
+        <p><a href="/reference-prd">Read my example PRD for an interview debrief.</a></p>
       </div>
-
       <!-- Experience -->
       <div class="tile span-2">
         <div class="eyebrow">Experience</div>
         <div class="tile-title">Career journey</div>
         <div class="exp-list">
-          <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Senior Product Manager</span><span class="r-period">Mar 2025 — Present</span></div><div class="r-company">ServiceNow</div></div></div>
-          <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Product Manager</span><span class="r-period">May 2023 — Mar 2025</span></div><div class="r-company">ServiceNow</div></div></div>
+          <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Senior Inbound Product Manager</span><span class="r-period">2025 — Present</span></div><div class="r-company">ServiceNow</div></div></div>
+          <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Inbound Product Manager</span><span class="r-period">May 2023 — 2025</span></div><div class="r-company">ServiceNow</div></div></div>
           <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Product Management Intern</span><span class="r-period">Apr 2022 — Jun 2022</span></div><div class="r-company">Zaggle Prepaid Ocean Services, Hyderabad</div></div></div>
           <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Senior Business Analyst</span><span class="r-period">Feb 2019 — Jun 2021</span></div><div class="r-company">MyScoot Tech (YC-backed), Gurugram</div></div></div>
           <div class="exp-row"><span class="dot"></span><div><div class="head"><span class="r-role">Data Analyst</span><span class="r-period">Jun 2018 — Feb 2019</span></div><div class="r-company">S.V.S Technologies, Noida</div></div></div>
@@ -499,7 +460,7 @@
       <!-- Products -->
       <div class="tile span-4">
         <div class="eyebrow">Products</div>
-        <div class="tile-title">Capability areas I own</div>
+        <div class="tile-title">Areas I work in</div>
         <div class="grid-3">
           <div class="product">
             <div class="cathead">
@@ -507,8 +468,8 @@
               <span class="cat">GenAI</span>
             </div>
             <h3>AI-Powered Insights</h3>
-            <p>AI-generated charts, summaries, and insights built directly into everyday Customer Success work — with checks in place from day one to keep the AI's output accurate.</p>
-            <div class="tags"><span class="tag">GenAI Assist</span><span class="tag">Insights</span><span class="tag">Guardrails</span></div>
+            <p>Helping people turn information into a useful summary and judge how much confidence to place in it.</p>
+            <div class="tags"><span class="tag">Summarization</span><span class="tag">Insights</span><span class="tag">Guardrails</span></div>
           </div>
           <div class="product">
             <div class="cathead">
@@ -516,7 +477,7 @@
               <span class="cat">Agentic AI</span>
             </div>
             <h3>Agentic Workflow Automation</h3>
-            <p>A team of AI agents that automates high-volume Customer Success work — meeting prep, renewal-risk reviews, and lifecycle alerts — with a person still reviewing anything that needs judgment.</p>
+            <p>Choosing where software can take on routine work and where someone should review a suggestion before acting.</p>
             <div class="tags"><span class="tag">AI Agents</span><span class="tag">Automation</span><span class="tag">Human-in-loop</span></div>
           </div>
           <div class="product">
@@ -525,7 +486,7 @@
               <span class="cat">AI/ML</span>
             </div>
             <h3>Proactive Success Intelligence</h3>
-            <p>Health scores and risk signals, prioritized by AI, that tell support teams which accounts need attention before they become problems.</p>
+            <p>Understanding which signals help a customer-facing team decide where to spend its attention.</p>
             <div class="tags"><span class="tag">Health Scoring</span><span class="tag">Prioritization</span><span class="tag">Proactive</span></div>
           </div>
         </div>
@@ -566,7 +527,7 @@
           <div class="tile-title sm">Highlights</div>
           <div class="ach-row">
             <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <div><div class="a-title">Built an AI-Powered Operating System for My Team (30+ Agents)</div><div class="a-desc">Runs my team's product specs, research, planning and stakeholder updates start to finish, with minimal manual work. Full breakdown on <a href="/proof-of-value/platform-thinking">Platform Thinking &rarr;</a></div></div>
+            <div><div class="a-title">Published product-workspace templates</div><div class="a-desc">Built public templates that bring research, decisions, and handoffs together. Explore the approach in <a href="/proof-of-value/platform-thinking">Platform Thinking &rarr;</a></div></div>
           </div>
           <div class="ach-row">
             <span class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
@@ -606,5 +567,20 @@
 
   <script src="/assets/js/shared.js"></script>
 
+  <script>
+    document.getElementById('share-profile').addEventListener('click', async () => {
+      const url = document.querySelector('meta[property="og:url"]').content;
+      const status = document.getElementById('share-status');
+      try {
+        if (navigator.share) await navigator.share({ title: 'Abhay Tyagi · Profile', url });
+        else {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Profile link copied.';
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') status.textContent = url;
+      }
+    });
+  </script>
 </body>
 </html>

@@ -22,20 +22,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Platform Thinking — The Product Artisan</title>
-  <meta name="description" content="Platform thinking and system-level thinking demonstrated through an AI-native team operating system spanning five product lines — 20 live dashboards, a hierarchical context system, and cross-system orchestration.">
+  <meta name="description" content="I build tools that help people find the decision behind a feature.">
   <meta property="og:title" content="Platform Thinking — Proof of Value">
-  <meta property="og:description" content="Platform thinking and system-level thinking demonstrated through an AI-native team operating system spanning five product lines.">
+  <meta property="og:description" content="I build tools that help people find the decision behind a feature.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/proof-of-value/platform-thinking">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Platform Thinking — Proof of Value">
-  <meta name="twitter:description" content="Platform thinking and system-level thinking demonstrated through an AI-native team operating system.">
+  <meta name="twitter:description" content="I build tools that help people find the decision behind a feature.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     /* --- Breadcrumb --- */
@@ -155,7 +158,7 @@
     .grid-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
     .grid-card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .grid-card-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
-    .grid-card-path { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; font-family: 'Source Code Pro', monospace; }
+    .grid-card-path { font-size: 11px; color: var(--text-tertiary); margin-top: 8px; font-family: var(--font-mono); }
 
     /* --- File Tree --- */
     .file-tree {
@@ -179,7 +182,7 @@
     .tree-icon--folder { color: var(--accent); }
     .tree-icon--file { color: var(--text-tertiary); }
     .tree-icon--feature { color: var(--green); }
-    .tree-name { font-weight: 600; color: var(--text); white-space: nowrap; font-family: 'Source Code Pro', monospace; font-size: 13px; }
+    .tree-name { font-weight: 600; color: var(--text); white-space: nowrap; font-family: var(--font-mono); font-size: 13px; }
     .tree-desc {
       font-size: 12px; color: var(--text-tertiary);
       margin-left: auto; padding-left: 12px; white-space: nowrap;
@@ -268,7 +271,7 @@
     }
     .pipeline-flow {
       font-size: 13px; color: var(--text-secondary); line-height: 1.7;
-      font-family: 'Source Code Pro', monospace;
+      font-family: var(--font-mono);
     }
     .pipeline-flow .arrow { color: var(--accent); font-weight: 600; }
 
@@ -309,7 +312,22 @@
       .tree-item--l3 { padding-left: 56px; }
       .tree-item--l4 { padding-left: 68px; }
       .mapping-table { display: block; overflow-x: auto; }
-      footer { padding: 24px 20px; }
+
+    }
+    .handoff { min-width: 0; margin: 24px 0 0; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-card); }
+    .handoff legend { padding: 0 6px; color: var(--text); font-weight: 600; }
+    .handoff .example-label { color: var(--text-secondary); margin: 0 0 12px; }
+    .handoff input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .handoff label { display: inline-block; margin: 2px 2px 6px 0; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 8px; cursor: pointer; }
+    .handoff input:checked + label { background: var(--text); border-color: var(--text); color: var(--surface); }
+    .handoff input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .role-answers { display: grid; margin-top: 12px; }
+    .role-answers p { grid-area: 1 / 1; visibility: hidden; opacity: 0; line-height: 1.6; }
+    #read-pm:checked ~ .role-answers .read-pm,
+    #read-design:checked ~ .role-answers .read-design,
+    #read-engineering:checked ~ .role-answers .read-engineering { visibility: visible; opacity: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .role-answers p { transition: opacity 160ms ease-out; }
     }
   </style>
 </head>
@@ -446,463 +464,33 @@
   </div>
 
   <div class="page">
-
-    <!-- --- Hero --- -->
     <div class="hero">
       <div class="hero-badge">Proof of Value</div>
       <h1><span>Platform Thinking</span> & System-Level Thinking</h1>
-      <p>How I apply the two hardest skills for a product manager to replace with AI — by building a team-wide operating system that spans five product lines, gives every feature one single source of truth, and keeps 20 live dashboards in sync automatically, with no manual data entry.</p>
+      <p>I build tools that help people find the decision behind a feature.</p>
     </div>
-
-    <!-- --- Stats --- -->
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">5</div>
-        <div class="stat-label">Product Lines</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">100+</div>
-        <div class="stat-label">Tracked Features</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">20</div>
-        <div class="stat-label">Live Dashboards</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">26</div>
-        <div class="stat-label">Context Files</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">10+</div>
-        <div class="stat-label">Connected Systems</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">80+</div>
-        <div class="stat-label">People Served</div>
-      </div>
-    </div>
-
     <div class="content">
-
-      <!-- --- 1. Strategic Apex --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <section class="section">
+        <h2 class="section-title">Where context gets lost</h2>
+        <p class="section-desc">A designer joining a project needs to know why an option was ruled out. A status label answers a different question. I want the rationale to be easy to find even after the people who made the decision have moved on.</p>
+      </section>
+      <section class="section">
+        <h2 class="section-title">A public example</h2>
+        <p class="section-desc">In my <a href="https://github.com/lampiiii/team-operating-system">public Team Operating System template</a>, a reader can move from a feature’s description to its research and handoff. A PM, designer, and engineer can each contribute without translating their work into a separate status report.</p>
+        <fieldset class="handoff">
+          <legend>Read the handoff as a team member</legend>
+          <p class="example-label">Illustrative feature record · Capture an interview debrief</p>
+          <input type="radio" name="handoff-role" id="read-pm" checked><label for="read-pm">PM</label>
+          <input type="radio" name="handoff-role" id="read-design"><label for="read-design">Design</label>
+          <input type="radio" name="handoff-role" id="read-engineering"><label for="read-engineering">Engineering</label>
+          <div class="role-answers" aria-live="polite" aria-atomic="true">
+            <p class="read-pm">The first version should help a candidate recover one useful question before their next interview. Automated scoring can wait.</p>
+            <p class="read-design">Start the debrief from the interview round so the candidate can see which conversation the question belongs to.</p>
+            <p class="read-engineering">Link each saved question to its interview round. Check that a candidate can retrieve two similar questions with the right context.</p>
           </div>
-          <div class="section-title">Why This Matters</div>
-        </div>
-        <div class="section-desc">A product manager's time either goes into doing individual tasks — writing tickets, chasing status updates, rebuilding the same deck every quarter — or into designing a system that keeps itself organized. I built the second one, for a whole team, not just myself.</div>
-
-        <div class="split">
-          <div class="split-card">
-            <div class="split-card-label split-card-label--dim">Increasingly Automatable</div>
-            <div class="split-card-title">Doing Individual Tasks</div>
-            <div class="split-card-desc">Writing tickets, chasing status updates, rebuilding the same deck, re-explaining context every session</div>
-          </div>
-          <div class="split-card" style="border-color: var(--accent);">
-            <div class="split-card-label split-card-label--accent">Where I Invest</div>
-            <div class="split-card-title">Designing the System</div>
-            <div class="split-card-desc">Designing the shared structure, rules, and automation a whole team runs on</div>
-          </div>
-        </div>
-
-        <div class="section-desc" style="margin-bottom: 12px;">This kind of "big picture" thinking is about:</div>
-        <div class="pillars">
-          <div class="pillar">
-            <span class="pillar-icon" style="color: var(--blue);">&#9670;</span>
-            Designing one shared way of organizing information that works across every product line, instead of a different one for each team
-          </div>
-          <div class="pillar">
-            <span class="pillar-icon" style="color: var(--blue);">&#9670;</span>
-            Knowing what's actually possible when connecting different systems together — and what isn't
-          </div>
-          <div class="pillar">
-            <span class="pillar-icon" style="color: var(--blue);">&#9670;</span>
-            Building safety checks and automation that keep working as more people use the system, not just for one person
-          </div>
-          <div class="pillar">
-            <span class="pillar-icon" style="color: var(--blue);">&#9670;</span>
-            Treating the internal tooling itself like a real product — with its own roadmap, quality checks, and health checks
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 2. The Platform --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <div class="section-title">A Team Operating System, Not a Personal Tool</div>
-        </div>
-        <div class="section-desc">A simple text-file-based workspace, run through an AI coding assistant, that every product manager, designer, engineer, and reviewer on the team uses to find or add the latest information on a feature. It now covers five product lines and 100+ tracked features across six releases — this is the actual daily system the team ships with, not a side project.</div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">One single source of truth per feature</div>
-              <div class="item-desc">One file lists every feature's owners, linked work items, and every other system it touches — replacing status meetings with a file everyone already has open.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Every feature's folder tells its own story from start to finish</div>
-              <div class="item-desc">Reference materials (designs, research, meeting notes, early findings) → the actual spec → what was shipped (release notes, scope cuts, screenshots) → handoff docs for other teams → what's next. Opening any feature's folder in order shows the full decision trail without asking anyone.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Releases are tracked as their own thing</div>
-              <div class="item-desc">One master list tracks every release's status (planned / in progress / shipped), and every feature is filed under its release rather than loosely under the product — so "what shipped when" is built into the file structure itself, not a separate spreadsheet.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Plain text as the one shared source</div>
-              <div class="item-desc">Easy for people to read, tracked for changes over time, and easy for AI tools to read too — dashboards and AI tools read the exact same file the team edits by hand, so nothing goes out of sync.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Dashboards that update themselves</div>
-              <div class="item-desc">Editing one file automatically updates every dashboard that depends on it — no separate admin tool, no "someone forgot to update the tracker."</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">One combined view, not four separate ones</div>
-              <div class="item-desc">One dashboard shows every feature across all five product lines, grouped by stage (scoping / active / shipped) and automatically flagged if it's at risk.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">One consistent look across 20 pages</div>
-              <div class="item-desc">The same look and feel — dark mode, sorting, search, side navigation — across every page, kept simple and consistent by design.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 3. Deterministic Governance (summary) --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--red">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="section-title">Automatic Checks, Not Relying on Memory</div>
-        </div>
-        <div class="section-desc">Automatic checks run at key moments instead of relying on anyone remembering to do them. This is system-level automation that keeps things running correctly as more people use it — the full access-control system built on top of these checks is its own proof point. <a href="/proof-of-value/agent-governance" style="color: var(--accent); font-weight: 600;">See Agent Governance &rarr;</a></div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">Dashboards that update themselves</div>
-              <div class="item-desc">Editing a feature record, the team roster, or the tool list updates every dashboard that depends on it — no manual "refresh the site" step.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">A tool catalog that stays current on its own</div>
-              <div class="item-desc">Adding a new reusable tool or AI agent automatically updates the catalog other teammates browse — it can never silently go out of date.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">Checking who gets mentioned</div>
-              <div class="item-desc">Any document that mentions a teammate is checked against the current team list before it's saved — no more pinging someone who left the team or a mistyped name.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">Usage data, captured automatically</div>
-              <div class="item-desc">Every use of a tool or AI agent across the team is logged and rolled into a usage dashboard — adoption data nobody has to manually compile.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 4. Specialized Agent Roster --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          </div>
-          <div class="section-title">A Team of Specialized AI Agents</div>
-        </div>
-        <div class="section-desc">Roughly 30 specialized AI agents, each focused on one job, working together rather than one generalist trying to do everything. A few examples:</div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--purple"></div>
-            <div>
-              <div class="item-name">A competitive-analysis agent that adapts per product</div>
-              <div class="item-desc">Figures out which product line a feature belongs to, then compares it against that product's specific competitors — a maintained list for the mature product, freshly researched for the newer ones.</div>
-              <div class="item-tags"><span class="item-tag">Strategy</span><span class="item-tag">Competitive Intel</span></div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--purple"></div>
-            <div>
-              <div class="item-name">Quality and health-check agents</div>
-              <div class="item-desc">One agent thoroughly tests every dashboard before a leadership review; another checks the whole workspace across nine health areas — organization, up-to-date info, naming — and writes a prioritized fix list.</div>
-              <div class="item-tags"><span class="item-tag">Quality</span><span class="item-tag">Self-Auditing</span></div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--purple"></div>
-            <div>
-              <div class="item-name">A coach for how the team uses AI tools</div>
-              <div class="item-desc">Reviews how the team is actually using the AI tools and returns specific, prioritized suggestions for improvement — the system watches its own adoption, not just whether it's running.</div>
-              <div class="item-tags"><span class="item-tag">Adoption</span><span class="item-tag">Coaching</span></div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--purple"></div>
-            <div>
-              <div class="item-name">A chain of design reviewers</div>
-              <div class="item-desc">A completeness check, a design critic, and a final readiness check run one after another before any design goes to engineers — each one focused narrowly enough to stay reliable.</div>
-              <div class="item-tags"><span class="item-tag">Design</span><span class="item-tag">Handoff Quality</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 5. Skill Library --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="section-title">A Library of Reusable Shortcuts</div>
-        </div>
-        <div class="section-desc">70+ self-contained shortcuts cover the product manager's job end to end — some adopted from a shared cross-team set, the rest built specifically here, and a few clearly marked as "not fully ready yet" until confirmed. Organized into clear groups rather than one long list:</div>
-        <div class="grid">
-          <div class="grid-card">
-            <div class="grid-card-title">Research</div>
-            <div class="grid-card-desc">Customer insight, market, competitive, persona/JTBD, and tech-feasibility sweeps — each ending in a source-cited notes file, never a guess.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">PRD Authoring</div>
-            <div class="grid-card-desc">Problem definition, PRD drafting, structured critique, and a scored fidelity check before anything reaches engineering.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Planning & Records</div>
-            <div class="grid-card-desc">Roadmaps, OKRs, opportunity scoring, and structured records for the team's internal work-tracking system.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Communications</div>
-            <div class="grid-card-desc">Audience-aware status updates, meeting prep, and reply drafting — every send gated behind explicit approval.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Presentations</div>
-            <div class="grid-card-desc">One orchestrator plus content-gathering skills per source type (release, feature, roadmap, ad hoc) feeding a single branded deck builder.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Design & Prototyping</div>
-            <div class="grid-card-desc">Wireframing, prototyping, and design-to-engineering handoff, gated by a shared design-system context layer every other design skill loads first.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 6. Context Hierarchy --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <div class="section-title">Layered Context Files</div>
-        </div>
-        <div class="section-desc">26 context files, organized from broad to specific, like organizing a company into teams and sub-teams. Each file limits what the AI knows and does at the right level — the same way a team charter or clear job boundary would for a person.</div>
-        <div class="file-tree">
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Root</span>
-            <span class="tree-desc">Organizing principle, doc index, conventions, team roster</span>
-          </div>
-          <div class="tree-item tree-item--l2">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Shared Tooling</span>
-            <span class="tree-desc">Every agent, skill, command, and hook the whole team can call</span>
-          </div>
-          <div class="tree-item tree-item--l3">
-            <div class="tree-icon tree-icon--feature"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Product Lines (&times;5)</span>
-            <span class="tree-desc">Product-specific context, roadmap, references, feature index</span>
-          </div>
-          <div class="tree-item tree-item--l4">
-            <div class="tree-icon tree-icon--file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="tree-name">100+ Feature Records</span>
-            <span class="tree-desc">One canonical metadata file per feature, across six release cycles</span>
-          </div>
-          <div class="tree-item tree-item--l3">
-            <div class="tree-icon tree-icon--feature"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Team-Wide Resources</span>
-            <span class="tree-desc">Design system, engineering patterns, role playbooks</span>
-          </div>
-          <div class="tree-item tree-item--l3">
-            <div class="tree-icon tree-icon--feature"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Ceremonies</span>
-            <span class="tree-desc">One folder per recurring review type, one dated instance per cycle</span>
-          </div>
-          <div class="tree-item tree-item--l3">
-            <div class="tree-icon tree-icon--file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="tree-name">+ team, guides, dashboard directories...</span>
-            <span class="tree-desc">Roster, practices catalog, and the 20-page dashboard itself</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 7. Cross-System Orchestration --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <div class="section-title">Connecting Systems Together</div>
-        </div>
-        <div class="section-desc">10+ different tools reachable from one place — not separate tools bolted together after the fact. A single working session can search shared email and chat, pull real usage and market data, generate a branded presentation, and update the team's records — all without re-entering the same information twice.</div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Email, calendar, and chat search</div>
-              <div class="item-desc">Grounds status updates, meeting prep, and reply drafts in the actual thread — not a paraphrase from memory.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Usage, market, and account-health data</div>
-              <div class="item-desc">Quantified adoption and market signal feeds directly into research notes and account-level briefings instead of anecdote.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">The internal work-tracking system</div>
-              <div class="item-desc">Feature records, delivery status, and risk roll up from the same system of record the rest of the org already uses — no shadow spreadsheet.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Presentation generation and document conversion</div>
-              <div class="item-desc">Decks and one-pagers render from the same structured content bundle the research and PRD skills already produced.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 8. The Compound Effect --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <div class="section-title">The Compound Effect</div>
-        </div>
-        <div class="section-desc">None of these pieces work in isolation — the value is in how they work together. This is what "seeing the whole system" actually means in practice.</div>
-
-        <div class="pipeline">
-          <div class="pipeline-label">Example 1 — A Feature, Start to Finish</div>
-          <div class="pipeline-flow">Feature scoped <span class="arrow">&rarr;</span> record created <span class="arrow">&rarr;</span> spec drafted <span class="arrow">&rarr;</span> shipped and finalized <span class="arrow">&rarr;</span> handoff doc generated for other teams</div>
-        </div>
-        <div class="pipeline">
-          <div class="pipeline-label">Example 2 — Research to Roadmap</div>
-          <div class="pipeline-flow">Customer signal gathered <span class="arrow">&rarr;</span> turned into evidence <span class="arrow">&rarr;</span> reviewed by a person <span class="arrow">&rarr;</span> rolled into the next planning cycle</div>
-        </div>
-        <div class="pipeline">
-          <div class="pipeline-label">Example 3 — Problem to Engineering</div>
-          <div class="pipeline-flow">Problem defined <span class="arrow">&rarr;</span> research run in parallel <span class="arrow">&rarr;</span> findings summarized <span class="arrow">&rarr;</span> requirements doc drafted <span class="arrow">&rarr;</span> quality-checked <span class="arrow">&rarr;</span> handed to engineering</div>
-        </div>
-        <div class="pipeline">
-          <div class="pipeline-label">Example 4 — Recurring Team Reviews</div>
-          <div class="pipeline-flow">Same system also drives the quarterly stakeholder review cycle — see the full pipeline on <a href="/proof-of-value/stakeholder-management" style="color: var(--accent);">Stakeholder Management &rarr;</a></div>
-        </div>
-      </div>
-
-      <!-- --- 9. Skill Mapping --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0022 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <div class="section-title">Skill Mapping</div>
-        </div>
-        <div class="section-desc">Every part of the system maps to a core product-management skill it demonstrates.</div>
-
-        <table class="mapping-table">
-          <thead>
-            <tr>
-              <th>Component</th>
-              <th>Skill It Shows</th>
-              <th>How It Demonstrates the Skill</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Automatic checks</td>
-              <td>Governance & Guardrails</td>
-              <td>Rules that are enforced automatically, not just a "please remember" note</td>
-            </tr>
-            <tr>
-              <td>Specialized AI agents</td>
-              <td>Domain Expertise Deepening</td>
-              <td>Turned competitive research, quality checks, and design review into reusable systems</td>
-            </tr>
-            <tr>
-              <td>Layered context files</td>
-              <td>Organizational Design</td>
-              <td>Clearly scoped responsibilities across 26 layers — like team charters, but for an AI system</td>
-            </tr>
-            <tr>
-              <td>Connected systems</td>
-              <td>Platform Thinking</td>
-              <td>One place to work across 10+ connected tools, instead of switching between them</td>
-            </tr>
-            <tr>
-              <td>Shortcut library</td>
-              <td>Reusable Architecture</td>
-              <td>Templated workflows that scale across five product lines</td>
-            </tr>
-            <tr>
-              <td>Feature-progress dashboard</td>
-              <td>Proof of Value</td>
-              <td>Every feature's delivery status and risk visible without a status meeting</td>
-            </tr>
-            <tr>
-              <td>Consistent dashboard design</td>
-              <td>System-Level Thinking</td>
-              <td>The same look and feel (sorting, headers, dark mode) across 20 pages</td>
-            </tr>
-            <tr>
-              <td>Plain text as the data source</td>
-              <td>Platform Thinking</td>
-              <td>Easy for people to read, tracked for changes, and easy for AI to read — one format for everyone</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- --- 10. One-Line Summary --- -->
-      <div class="section">
-        <blockquote class="quote-block">
-          Build safety systems for a team of AI agents, design one shared structure that scales across five product lines, and build automation a whole team relies on — that's the job now.
-          <div class="quote-block-footer">Last updated: 2026-07-01</div>
-        </blockquote>
-      </div>
-
+        </fieldset>
+      </section>
     </div>
-
     <footer>
       <div class="footer-inner">
         <span class="footer-text">Abhay Tyagi — Built with Claude Code</span>

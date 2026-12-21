@@ -22,20 +22,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Domain Expertise — The Product Artisan</title>
-  <meta name="description" content="Domain knowledge encoded as reusable, cited infrastructure — spanning five enterprise SaaS product lines — rather than tribal knowledge locked in one person's head.">
+  <meta name="description" content="Knowing the domain means knowing which question a record can answer.">
   <meta property="og:title" content="Domain Expertise — Proof of Value">
-  <meta property="og:description" content="Domain knowledge encoded as reusable, cited infrastructure across five product lines.">
+  <meta property="og:description" content="Knowing the domain means knowing which question a record can answer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/proof-of-value/domain-expertise">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Domain Expertise — Proof of Value">
-  <meta name="twitter:description" content="Domain knowledge encoded as reusable, cited infrastructure across five product lines.">
+  <meta name="twitter:description" content="Knowing the domain means knowing which question a record can answer.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     /* --- Page Layout --- */
@@ -157,7 +160,7 @@
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--border); }
       .grid { grid-template-columns: 1fr; }
-      footer { padding: 24px 20px; }
+
     }
   </style>
 </head>
@@ -295,164 +298,21 @@
   </div>
 
   <div class="page">
-
-    <!-- --- Hero --- -->
     <div class="hero">
       <div class="hero-badge">Proof of Value</div>
       <h1><span>Domain</span> Expertise</h1>
-      <p>Deep product knowledge written down and sourced in reusable systems — spanning five enterprise SaaS product lines — instead of knowledge that only lives in one person's head and disappears when they leave.</p>
+      <p>Knowing the domain means knowing which question a record can answer.</p>
     </div>
-
-    <!-- --- Stats --- -->
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">5</div>
-        <div class="stat-label">Product Lines</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">100+</div>
-        <div class="stat-label">Tracked Features</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">2</div>
-        <div class="stat-label">Domain Knowledge Packs</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">6</div>
-        <div class="stat-label">Release Cycles</div>
-      </div>
-    </div>
-
     <div class="content">
-
-      <!-- --- 1. Domain Knowledge as Infrastructure --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <div class="section-title">Domain Knowledge as Cited Infrastructure</div>
-        </div>
-        <div class="section-desc">Two written knowledge packs — one covering how customer accounts, service cases, and entitlements work, one covering field-service operations — feed every research and spec-writing tool on the platform. They're referenced and <strong>cited as a real source</strong> whenever a document makes a claim about how the product works, instead of being recalled from memory. That's the difference between "I happen to know this" and "here's exactly where this comes from" — the second one survives someone leaving the team, the first one doesn't.</div>
-      </div>
-
-      <!-- --- 2. Five Product Lines, One Platform --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <div class="section-title">Five Product Lines, Real Depth in Each</div>
-        </div>
-        <div class="section-desc">This isn't one narrow specialty — it spans five live enterprise SaaS product lines, each with its own real, tracked list of features rather than a surface-level familiarity.</div>
-        <div class="grid">
-          <div class="grid-card">
-            <div class="grid-card-title">Customer Success</div>
-            <div class="grid-card-desc">The deepest area — 100+ tracked features across six releases, most already shipped, covering account lifecycle automation, guided workflows, case management, health monitoring, and engagement planning.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Technology Support Services</div>
-            <div class="grid-card-desc">Shares the same customer/account foundation and knowledge pack as Customer Success.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Partner &amp; Provider Services</div>
-            <div class="grid-card-desc">A newer product line, brought into the same feature-tracking approach as the others.</div>
-          </div>
-          <div class="grid-card">
-            <div class="grid-card-title">Industry-Specific AI Agents</div>
-            <div class="grid-card-desc">An AI-agent-focused product line that spans both Customer Success and Support.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 3. Deep Feature-Level Domain Modeling --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </div>
-          <div class="section-title">Domain Modeling That Goes Past the Surface</div>
-        </div>
-        <div class="section-desc">A few examples of what "deep" actually looks like at the feature level:</div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--blue"></div>
-            <div>
-              <div class="item-name">An AI briefing tool that only flags things worth an executive's time</div>
-              <div class="item-desc">Built around dozens of specific business triggers across support, success, sales, and market signals — each one categorized, and for anything sourced externally, ranked by how trustworthy that source is (an official financial filing is treated very differently from an unconfirmed blog post). That's real judgment about what's actually worth an executive's attention, not a generic "summarize recent activity" prompt.</div>
-              <div class="item-tags"><span class="item-tag">GenAI</span><span class="item-tag">Signal Design</span></div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--blue"></div>
-            <div>
-              <div class="item-name">A dashboard that knows scale changes the story</div>
-              <div class="item-desc">The same underlying signal gets shown differently depending on how many customer accounts it affects — one account gets a specific, personal note; a medium-size pattern gets grouped together; a large pattern gets AI-identified themes; and a truly widescale event (like an outage) gets treated as an incident, with different language and a different call to action. Treating "a pattern across a handful of accounts" the same as "an event affecting a hundred-plus accounts" is a real mistake — this design avoids it.</div>
-              <div class="item-tags"><span class="item-tag">Leadership UX</span><span class="item-tag">Scale-Aware Design</span></div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--blue"></div>
-            <div>
-              <div class="item-name">A discovery process that judges requests, not just logs them</div>
-              <div class="item-desc">Real customer call transcripts get turned into individual use cases, and each one is checked against what the product actually does today — already supported, partly supported (a real gap), or genuinely new. Genuinely new requests then get scored for how unique and strategically important they are before a recommendation is made. "The customer asked for X" becomes a real, structured judgment instead of assuming every request is equally new or important.</div>
-              <div class="item-tags"><span class="item-tag">Customer Discovery</span><span class="item-tag">Gap Analysis</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 4. Adaptive Competitive Lens --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--red">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 12 15 16 10"/></svg>
-          </div>
-          <div class="section-title">A Competitive Lens That Adapts Per Product</div>
-        </div>
-        <div class="section-desc">One fixed competitor list doesn't work everywhere. For the most established product line, competitive analysis runs against a maintained list of category competitors. For newer product lines, where the competitive landscape is still forming, the same tool researches and builds the competitor list fresh instead of assuming a fixed one — it adapts to how mature that market actually is.</div>
-      </div>
-
-      <!-- --- 5. Grounded in the Real Data Model --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-          </div>
-          <div class="section-title">Every Claim Checked Against the Real Schema</div>
-        </div>
-        <div class="section-desc">A live, up-to-date reference of what data the product actually stores exists for each product line, and every claim in a document gets checked against it before it's accepted — so a requirements document can't casually reference a data field that doesn't actually exist. Accuracy is enforced by the system itself, not left to whoever happens to remember the details correctly.</div>
-      </div>
-
-      <!-- --- 5b. Also Shown Outside the Day Job --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <div class="section-title">Also Shown Outside the Day Job</div>
-        </div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--purple"></div>
-            <div>
-              <div class="item-name">A real domain model for a personal habit-tracking app, not a generic CRUD schema</div>
-              <div class="item-desc">Recomp, a solo-built workout/nutrition PWA, models workout cycles (not calendar weeks), exercise categories split by gym/cardio/abs, same-day plan overrides, and craving outcomes as first-class data — the same instinct for encoding real problem-space rules instead of a generic schema, just at personal-project scale.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 6. Quote --- -->
-      <div class="section">
-        <blockquote class="quote-block">
-          Product knowledge that only exists in someone's head is a single point of failure. Knowledge that's written down, sourced, adapted per product, and checked automatically against what's actually real — that's infrastructure. It survives the person who built it.
-          <div class="quote-block-footer">Last updated: 2026-07-01</div>
-        </blockquote>
-      </div>
-
+      <section class="section">
+        <h2 class="section-title">Two people using the same tool</h2>
+        <p class="section-desc">In a fictional music school, two teachers book a shared room. The booking tells me who plans to use the room. It tells me little about who approved the rental fee.</p>
+      </section>
+      <section class="section" id="shared-deployment">
+        <h2 class="section-title">When ownership is unclear</h2>
+        <p class="section-desc">To answer a billing question, I would look for an agreement that names who pays. If it is missing, I would show the open question and let someone verify it. Assigning the bill to the most recent booker would give the interface a tidy answer at someone else’s expense.</p>
+      </section>
     </div>
-
     <footer>
       <div class="footer-inner">
         <span class="footer-text">Abhay Tyagi — Built with Claude Code</span>

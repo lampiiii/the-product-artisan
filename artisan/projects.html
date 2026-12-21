@@ -22,20 +22,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Abhay Tyagi | The Product Artisan</title>
-  <meta name="description" content="Two open-source operating systems for how a PM and a whole product team can run on markdown and Claude Code — architecture, stats, and the repos behind them.">
+  <meta name="description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
   <meta property="og:title" content="Projects — Abhay Tyagi">
-  <meta property="og:description" content="Two open-source operating systems for how a PM and a whole product team can run on markdown and Claude Code.">
+  <meta property="og:description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/projects">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Projects — Abhay Tyagi">
-  <meta name="twitter:description" content="Two open-source operating systems for how a PM and a whole product team can run on markdown and Claude Code.">
+  <meta name="twitter:description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     body { overflow-x: hidden; }
@@ -86,12 +89,23 @@
       background: var(--text-tertiary); transition: background 0.2s, box-shadow 0.2s;
     }
     .tab-copy { display: flex; flex-direction: column; gap: 2px; }
-    .tab-name { font-size: 14px; font-weight: 600; color: var(--text); font-family: 'Google Sans', sans-serif; }
+    .tab-name { font-size: 14px; font-weight: 600; color: var(--text); font-family: var(--font-ui); }
     .tab-tag { font-size: 12px; color: var(--text-tertiary); }
     .tab-soon { opacity: 0.55; }
     .tab-soon .tab-name { color: var(--text-secondary); }
 
+    #tab-offerloop:focus-visible ~ .project-tabs label[for="tab-offerloop"],
+    #tab-pmos:focus-visible ~ .project-tabs label[for="tab-pmos"],
+    #tab-teamos:focus-visible ~ .project-tabs label[for="tab-teamos"],
+    #tab-artisan:focus-visible ~ .project-tabs label[for="tab-artisan"],
+    #tab-countdownr:focus-visible ~ .project-tabs label[for="tab-countdownr"],
+    #tab-next:focus-visible ~ .project-tabs label[for="tab-next"] {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* Active tab state, keyed off each radio */
+    #tab-offerloop:checked ~ .project-tabs label[for="tab-offerloop"],
     #tab-pmos:checked ~ .project-tabs label[for="tab-pmos"],
     #tab-teamos:checked ~ .project-tabs label[for="tab-teamos"],
     #tab-artisan:checked ~ .project-tabs label[for="tab-artisan"],
@@ -100,6 +114,7 @@
       border-color: var(--accent);
       background: var(--accent-bg);
     }
+    #tab-offerloop:checked ~ .project-tabs label[for="tab-offerloop"] .tab-dot,
     #tab-pmos:checked ~ .project-tabs label[for="tab-pmos"] .tab-dot,
     #tab-teamos:checked ~ .project-tabs label[for="tab-teamos"] .tab-dot,
     #tab-artisan:checked ~ .project-tabs label[for="tab-artisan"] .tab-dot,
@@ -110,15 +125,23 @@
     }
 
     /* Panels — hidden unless their radio is checked */
-    .project-panel { display: none; }
+    .project-panel { display: none; scroll-margin-top: calc(var(--nav-height) + 12px); }
     @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    #tab-offerloop:checked ~ .project-panels .panel-offerloop,
     #tab-pmos:checked ~ .project-panels .panel-pmos,
     #tab-teamos:checked ~ .project-panels .panel-teamos,
     #tab-artisan:checked ~ .project-panels .panel-artisan,
     #tab-countdownr:checked ~ .project-panels .panel-countdownr,
     #tab-next:checked ~ .project-panels .panel-next {
       display: block;
-      animation: panelIn 0.4s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .project-panel { animation: panelIn 180ms ease-out; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-tab, .tab-dot { transition: none; }
+      .project-tab:hover { transform: none; }
     }
 
     /* --- Detail panel layout --- */
@@ -138,19 +161,19 @@
     }
     .detail-icon svg { width: 26px; height: 26px; }
     .detail-heading { display: flex; align-items: flex-start; gap: 18px; flex: 1; min-width: 260px; }
-    .detail-name { font-size: 22px; font-weight: 500; color: var(--text); font-family: 'Google Sans', sans-serif; margin-bottom: 4px; }
+    .detail-name { font-size: 22px; font-weight: 500; color: var(--text); font-family: var(--font-ui); margin-bottom: 4px; }
     .detail-tag { font-size: 14px; color: var(--text-secondary); line-height: 1.5; max-width: 560px; }
     .detail-links { display: flex; gap: 10px; flex-shrink: 0; }
     .detail-link {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 10px 18px; border-radius: var(--radius-pill);
-      font-size: 13.5px; font-weight: 500; font-family: 'Google Sans', sans-serif;
+      font-size: 13.5px; font-weight: 500; font-family: var(--font-ui);
       text-decoration: none; white-space: nowrap;
       border: 1px solid var(--border-strong); color: var(--text);
       transition: background 0.2s, border-color 0.2s, transform 0.15s;
     }
     .detail-link:hover { background: var(--surface-card-hover); transform: translateY(-1px); }
-    .detail-link--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .detail-link--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
     .detail-link--primary:hover { background: var(--accent-hover); }
     .detail-link svg { width: 15px; height: 15px; }
 
@@ -165,7 +188,7 @@
       padding: 10px 14px; border-radius: 10px; background: var(--surface-dim); border: 1px solid var(--border);
       min-width: 84px;
     }
-    .stat-chip-value { font-size: 17px; font-weight: 600; color: var(--accent); font-family: 'Google Sans', sans-serif; }
+    .stat-chip-value { font-size: 17px; font-weight: 600; color: var(--accent); font-family: var(--font-ui); }
     .stat-chip-label { font-size: 10.5px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.4px; }
 
     .detail-section-label {
@@ -179,7 +202,7 @@
     .decision-list strong { color: var(--text); font-weight: 500; }
 
     .tree {
-      font-family: 'Source Code Pro', 'Roboto Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 12.5px; line-height: 1.75; color: var(--text-secondary);
       background: var(--surface-dim); border: 1px solid var(--border); border-radius: 12px;
       padding: 18px 20px; white-space: pre; overflow-x: auto;
@@ -191,7 +214,7 @@
     .stack-pill {
       font-size: 12px; font-weight: 500; color: var(--text-secondary);
       background: var(--surface-dim); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: var(--radius-pill); font-family: 'Google Sans', sans-serif;
+      padding: 6px 12px; border-radius: var(--radius-pill); font-family: var(--font-ui);
     }
 
     /* --- Screenshot showcase --- */
@@ -214,7 +237,7 @@
     .nav-arrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 13px; font-weight: 500; color: var(--text-secondary);
-      text-decoration: none; cursor: pointer; font-family: 'Google Sans', sans-serif;
+      text-decoration: none; cursor: pointer; font-family: var(--font-ui);
       padding: 8px 12px; border-radius: 10px; transition: background 0.15s, color 0.15s;
     }
     .nav-arrow:hover { background: var(--surface-card); color: var(--text); }
@@ -235,7 +258,7 @@
       background: var(--surface-dim); border: 1px solid var(--border); color: var(--text-tertiary);
       display: flex; align-items: center; justify-content: center;
     }
-    .soon-body h3 { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 8px; font-family: 'Google Sans', sans-serif; }
+    .soon-body h3 { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 8px; font-family: var(--font-ui); }
     .soon-body p { font-size: 13.5px; color: var(--text-tertiary); max-width: 380px; margin: 0 auto; line-height: 1.6; }
 
     @media (max-width: 768px) {
@@ -245,8 +268,14 @@
       .detail-body { padding-top: 24px; padding-bottom: 24px; gap: 24px; }
     }
 
-    footer { padding: 20px 48px; background: var(--surface); }
-    .footer-inner { max-width: 1280px; }
+    .practice-demo { margin: 0 0 24px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-dim); }
+    .practice-demo h3 { color: var(--text); font-size: 17px; line-height: 1.4; }
+    .practice-demo p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+    .practice-demo button { margin: 12px 0 6px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .practice-demo [role="status"].saved { animation: show-saved 160ms ease-out; }
+      @keyframes show-saved { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+    }
   </style>
 </head>
 <body>
@@ -380,20 +409,22 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
         Projects
       </div>
-      <h1 class="page-title">Operating systems, <span>built and shipped</span></h1>
-      <p class="page-sub">Two open-source repos that put the ideas on this site into running code — one for a single PM, one stretched across a whole product team. Both markdown-based, zero dependencies, powered by Claude Code.</p>
+      <h1 class="page-title">Products and <span>operating systems</span></h1>
+      <p class="page-sub">Offerloop brings together a candidate’s applications, interview rounds, and preparation. Explore it alongside my public PM templates and independent builds.</p>
     </div>
 
     <div class="stage">
 
       <!-- Radios drive the switcher — no JS required -->
-      <input type="radio" name="project" id="tab-pmos" class="project-radio" checked>
+      <input type="radio" name="project" id="tab-offerloop" checked class="project-radio">
+      <input type="radio" name="project" id="tab-pmos" class="project-radio">
       <input type="radio" name="project" id="tab-teamos" class="project-radio">
       <input type="radio" name="project" id="tab-artisan" class="project-radio">
       <input type="radio" name="project" id="tab-countdownr" class="project-radio">
       <input type="radio" name="project" id="tab-next" class="project-radio">
 
       <div class="project-tabs">
+        <label for="tab-offerloop" class="project-tab"><span class="tab-dot"></span><span class="tab-copy"><span class="tab-name">Offerloop</span><span class="tab-tag">Independent · Job-search workspace</span></span></label>
         <label for="tab-pmos" class="project-tab">
           <span class="tab-dot"></span>
           <span class="tab-copy">
@@ -425,16 +456,26 @@
         <label for="tab-next" class="project-tab tab-soon">
           <span class="tab-dot"></span>
           <span class="tab-copy">
-            <span class="tab-name">More on GitHub</span>
+            <span class="tab-name">More builds</span>
             <span class="tab-tag">Other builds &amp; experiments</span>
           </span>
         </label>
       </div>
 
       <div class="project-panels">
+        <div id="offerloop" class="project-panel panel-offerloop"><div class="detail"><div class="detail-top"><div><div class="detail-name">Offerloop</div><div class="detail-tag">I built a job-search workspace that remembers which résumé a candidate sent, what each interview tested, and what to prepare next.</div></div></div><div class="detail-body"><div class="detail-section-label">One application, three moments</div><div class="detail-desc"><p>Fictional candidate walkthrough</p><ol class="decision-list"><li><strong>Application</strong> · Maya applies for a platform PM role and attaches the résumé she actually sent.</li><li><strong>Round</strong> · Before the product interview, she revisits the job description and saves the questions she wants to practice.</li><li><strong>Debrief</strong> · She records the question about platform adoption and what she missed. That question joins her personal library for the next interview.</li></ol></div>
+<section class="practice-demo" aria-labelledby="practice-question" hidden>
+  <p>Maya’s debrief · Interactive example</p>
+  <h3 id="practice-question">How would you measure platform adoption?</h3>
+  <p>Next time, I’d start by defining who had a chance to use the feature.</p>
+  <button type="button" class="io-btn io-btn--secondary" id="toggle-practice">Save for practice</button>
+  <p role="status">Practice list · No questions saved.</p>
+</section>
+<div class="detail-section-label">What I built</div><div class="detail-desc"><p>The application connects each role with its résumé, rounds, debriefs, and offers. Candidates can reuse past questions and compare compensation in lakhs per annum. Core tracking and manual editing work independently of AI assistance.</p></div>
+<div class="detail-section-label">Keeping longer tasks recoverable</div><div class="detail-desc"><p>AI requests are stored in PostgreSQL with their status. A candidate can leave the page and return to the result, and a retry can resume the work. I used synthetic applications, interview rounds, and résumé fixtures to exercise the relationships and signed-in flows locally.</p></div></div></div></div>
 
         <!-- ══════════ PANEL 1 — PM Operating System ══════════ -->
-        <div class="project-panel panel-pmos">
+        <div id="pmos" class="project-panel panel-pmos">
           <div class="detail">
             <div class="detail-top">
               <div class="detail-heading">
@@ -508,7 +549,7 @@
         </div>
 
         <!-- ══════════ PANEL 2 — Team Operating System ══════════ -->
-        <div class="project-panel panel-teamos">
+        <div id="teamos" class="project-panel panel-teamos">
           <div class="detail">
             <div class="detail-top">
               <div class="detail-heading">
@@ -580,7 +621,7 @@
         </div>
 
         <!-- ══════════ PANEL 3 — The Product Artisan (this site) ══════════ -->
-        <div class="project-panel panel-artisan">
+        <div id="artisan" class="project-panel panel-artisan">
           <div class="detail">
             <div class="detail-top">
               <div class="detail-heading">
@@ -651,7 +692,7 @@
         </div>
 
         <!-- ══════════ PANEL 4 — Countdownr ══════════ -->
-        <div class="project-panel panel-countdownr">
+        <div id="countdownr" class="project-panel panel-countdownr">
           <div class="detail">
             <div class="detail-top">
               <div class="detail-heading">
@@ -727,20 +768,20 @@
 
             <div class="detail-nav">
               <label for="tab-artisan" class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> The Product Artisan</label>
-              <label for="tab-next" class="nav-arrow">More on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></label>
+              <label for="tab-next" class="nav-arrow">More builds <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></label>
             </div>
           </div>
         </div>
 
         <!-- ══════════ PANEL 5 — Coming soon ══════════ -->
-        <div class="project-panel panel-next">
+        <div id="next" class="project-panel panel-next">
           <div class="detail">
             <div class="soon-body">
               <div class="soon-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               </div>
-              <h3>More builds on GitHub</h3>
-              <p>These are the projects worth a dedicated writeup — the rest of what I build lives on <a href="https://github.com/lampiiii" target="_blank" rel="noopener" style="color: var(--accent);">GitHub</a>.</p>
+              <h3>More independent builds</h3>
+              <p><strong>Orbis</strong> is a training planner with a race calendar and Strava sync. <strong>Recipe Book</strong> turns pasted recipes into a cook-mode guide. <strong>Velyo</strong> is a personal Markdown workspace with an editor, diagrams, and a whiteboard. My public repositories are on <a href="https://github.com/lampiiii" target="_blank" rel="noopener" style="color: var(--accent);">GitHub</a>.</p>
             </div>
             <div class="detail-nav">
               <label for="tab-countdownr" class="nav-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Countdownr</label>
@@ -768,5 +809,34 @@
   </div>
 
   <script src="/assets/js/shared.js"></script>
+  <script>
+    (() => {
+      const projectRadios = document.querySelectorAll('.project-radio');
+      function selectProjectFromURL() {
+        const project = location.hash.slice(1) || 'offerloop';
+        const radio = document.getElementById('tab-' + project);
+        if (radio && radio.matches('.project-radio')) radio.checked = true;
+      }
+      selectProjectFromURL();
+      window.addEventListener('hashchange', selectProjectFromURL);
+      projectRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          history.pushState(null, '', '#' + radio.id.slice(4));
+        });
+      });
+
+      const demo = document.querySelector('.practice-demo');
+      const button = demo.querySelector('button');
+      const status = demo.querySelector('[role="status"]');
+      let saved = false;
+      demo.hidden = false;
+      button.addEventListener('click', () => {
+        saved = !saved;
+        button.textContent = saved ? 'Remove from practice' : 'Save for practice';
+        status.textContent = saved ? 'Practice list · 1 question saved from this round.' : 'Practice list · No questions saved.';
+        status.classList.toggle('saved', saved);
+      });
+    })();
+  </script>
 </body>
 </html>

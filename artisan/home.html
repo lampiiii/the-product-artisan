@@ -22,9 +22,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhay Tyagi — The Product Artisan</title>
-  <meta name="description" content="Abhay Tyagi — Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Built a 19-agent system that helped win 10+ competitive deals as yearly contract revenue grew from $18M to $110M.">
+  <meta name="description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
   <meta property="og:title" content="Abhay Tyagi — The Product Artisan">
-  <meta property="og:description" content="Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Built a 19-agent system that helped win 10+ competitive deals as yearly contract revenue grew from $18M to $110M.">
+  <meta property="og:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/">
   <meta property="og:image" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/assets/og-image.jpg">
@@ -32,14 +32,17 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Abhay Tyagi — The Product Artisan">
-  <meta name="twitter:description" content="Senior PM building AI-powered Customer Success at ServiceNow, a Fortune 500 enterprise software company. Built a 19-agent system that helped win 10+ competitive deals as yearly contract revenue grew from $18M to $110M.">
+  <meta name="twitter:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
   <meta name="twitter:image" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/assets/og-image.jpg">
-  <meta name="theme-color" content="#131314">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     body { overflow-x: hidden; }
@@ -48,98 +51,65 @@
     nav { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
     nav.scrolled { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom-color: var(--border); }
 
-    /* ─── Hero ─── */
+    /* Personal introduction */
     .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      padding: clamp(80px, 7vw, 130px) clamp(20px, 2.6vw, 48px) clamp(44px, 4vw, 72px);
-      overflow: hidden;
-      background: var(--surface);
+      padding: calc(var(--nav-height) + clamp(22px, 3vw, 52px)) 20px clamp(24px, 3vw, 46px);
+      background: radial-gradient(ellipse at 50% 10%, var(--blue-bg), transparent 68%), var(--surface);
     }
-    /* faint grid */
-    .hero::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 44px 44px;
-      opacity: 0.18;
-      mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 72%);
+    .hero-portrait {
+      width: clamp(116px, 9.5vw, 160px);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--surface-card);
+      box-shadow: 0 0 0 1px var(--border-strong), 0 8px 28px var(--blue-bg);
+      margin-bottom: clamp(15px, 1.6vw, 24px);
     }
-    /* floating gradient orbs */
-    .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; pointer-events: none; }
-    [data-theme="light"] .orb { opacity: 0.32; }
-    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #4285f4, transparent 70%); top: -8%; left: 50%; transform: translateX(-60%); animation: float1 16s ease-in-out infinite; }
-    .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, #1a73e8, transparent 70%); bottom: 4%; left: 22%; animation: float2 19s ease-in-out infinite; }
-    .orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, #8ab4f8, transparent 70%); top: 30%; right: 8%; animation: float3 22s ease-in-out infinite; }
-    @keyframes float1 { 0%,100%{ transform: translateX(-60%) translateY(0);} 50%{ transform: translateX(-52%) translateY(26px);} }
-    @keyframes float2 { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-30px);} }
-    @keyframes float3 { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(24px);} }
-    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
-
-    .hero > *:not(.orb) { position: relative; z-index: 1; }
-
-    .hero-mark {
-      width: clamp(96px, 7.8vw, 150px); height: clamp(96px, 7.8vw, 150px); border-radius: 50%;
-      padding: 4px;
-      background: var(--grad-spectrum);
-      background-size: 200% 200%;
-      margin-bottom: clamp(14px, 1.2vw, 24px);
-      box-shadow: 0 12px 40px rgba(66,133,244,0.35);
-      animation: shift 8s ease infinite;
+    .hero-byline {
+      color: var(--text-secondary);
+      font-size: clamp(13px, 1vw, 16px);
+      margin-bottom: 10px;
     }
-    .hero-mark img {
-      width: 100%; height: 100%; border-radius: 50%;
-      object-fit: cover; display: block;
-      border: 3px solid var(--surface);
-    }
-    @keyframes shift { 0%,100%{ background-position: 0% 50%; } 50%{ background-position: 100% 50%; } }
-
-    .hero-pill {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 6px 14px; font-size: clamp(12px, 0.9vw, 15px); color: var(--text-secondary);
-      background: var(--surface-card); border: 1px solid var(--border);
-      border-radius: var(--radius-pill); margin-bottom: clamp(14px, 1.2vw, 24px);
-      font-family: 'Google Sans', sans-serif;
-    }
-    .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--g-green); box-shadow: 0 0 0 4px rgba(52,168,83,0.2); }
-
     .hero h1 {
-      font-size: clamp(34px, 4vw, 72px);
-      font-weight: 500; line-height: 1.08; letter-spacing: -1.2px;
-      color: var(--text); margin-bottom: clamp(14px, 1.3vw, 24px); max-width: 20ch;
+      font-size: clamp(34px, 4.1vw, 68px);
+      font-weight: 500; line-height: 1.06; letter-spacing: -0.045em;
+      max-width: 22ch;
+      text-wrap: balance;
     }
-
     .hero-sub {
-      font-size: clamp(14px, 1.15vw, 21px);
-      color: var(--text-secondary); line-height: 1.6;
-      max-width: 46em; margin-bottom: clamp(22px, 2vw, 36px);
+      font-size: clamp(16px, 1.16vw, 20px);
+      color: var(--text-secondary); line-height: 1.55;
+      max-width: 55ch; margin: 16px 0 22px;
     }
-
-    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
-
-    /* Scroll cue */
-    .scroll-indicator {
-      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-      z-index: 1; display: flex; flex-direction: column; align-items: center;
-      color: var(--text-tertiary);
+    .hero-project {
+      width: min(100%, 640px);
+      margin-top: clamp(28px, 3vw, 44px);
+      padding: 15px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-block: 1px solid var(--border);
+      color: var(--accent); text-decoration: none;
     }
-    .scroll-indicator-track {
-      width: 26px; height: 42px; border-radius: var(--radius-pill);
-      border: 2px solid var(--border-strong); display: flex; justify-content: center; padding-top: 8px;
+    .hero-project small { color: var(--text-secondary); }
+    .hero-arrow { display: inline-block; }
+    .hero .io-btn:is(:hover, :focus-visible, :active) { transform: none; }
+    .hero-project:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+    .hero a:focus-visible, .work-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-arrow { transition: transform 140ms ease-out; }
+      :is(.hero a, .work-link):is(:hover, :focus-visible) .hero-arrow { transform: translateX(3px); }
     }
-    .scroll-indicator-dot { width: 4px; height: 8px; border-radius: 2px; background: var(--text-tertiary); animation: scroll-dot 2s infinite; }
-    @keyframes scroll-dot { 0%,100%{ opacity: 1; transform: translateY(0);} 50%{ opacity: 0.3; transform: translateY(12px);} }
 
     /* ─── Section scaffolding ─── */
     .section { padding: clamp(52px, 5vw, 92px) clamp(24px, 2.6vw, 48px); }
     .section-inner { max-width: 1360px; margin: 0 auto; }
     .eyebrow {
       font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--text-tertiary); margin-bottom: 14px; font-family: 'Google Sans', sans-serif;
+      color: var(--text-tertiary); margin-bottom: 14px; font-family: var(--font-ui);
     }
     .section-head h2 {
       font-size: clamp(26px, 2.8vw, 50px); font-weight: 500; letter-spacing: -0.8px;
@@ -147,17 +117,27 @@
     }
     .section-head p { font-size: clamp(14.5px, 1.12vw, 20px); color: var(--text-secondary); line-height: 1.6; max-width: 40em; }
 
-    /* ─── Metrics ─── */
-    .metrics { background: var(--surface-dim); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .metrics-inner { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
-    .metric { text-align: center; padding: clamp(34px, 3.2vw, 60px) 20px; border-right: 1px solid var(--border); }
-    .metric:last-child { border-right: none; }
-    .metric-value {
-      font-family: 'Google Sans Display', sans-serif; font-size: clamp(28px, 2.9vw, 52px);
-      font-weight: 700; line-height: 1; margin-bottom: clamp(7px, 0.65vw, 12px);
+    /* Selected work */
+    .selected-work {
+      padding: clamp(24px, 3vw, 44px) clamp(24px, 4vw, 60px);
+      border-block: 1px solid var(--border);
+      background: var(--surface-dim);
     }
-    .metric-value.grad-text { background: var(--grad-spectrum); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .metric-label { font-size: clamp(12.5px, 0.93vw, 16px); color: var(--text-secondary); line-height: 1.4; }
+    .selected-work h2 {
+      margin-bottom: 16px;
+      font-size: clamp(21px, 1.8vw, 28px);
+      font-weight: 500; letter-spacing: -.025em;
+    }
+    .work-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .work-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 2px; border-top: 1px solid var(--border-strong);
+      color: var(--text); text-decoration: none;
+      font-size: clamp(17px, 1.4vw, 22px); line-height: 1.35;
+    }
+    .work-link small { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-secondary); }
+    .work-link .hero-arrow { color: var(--accent); }
+    .work-link:is(:hover, :focus-visible) { color: var(--accent); }
 
     /* ─── Explore cards ─── */
     .explore-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 1.3vw, 24px); margin-top: clamp(26px, 2.4vw, 44px); }
@@ -180,9 +160,9 @@
     .explore-icon--green,
     .explore-icon--purple,
     .explore-icon--yellow { background: var(--blue-bg); color: var(--g-blue); }
-    .explore-text h3 { font-family: 'Google Sans', sans-serif; font-size: clamp(16.5px, 1.26vw, 22px); font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .explore-text h3 { font-family: var(--font-ui); font-size: clamp(16.5px, 1.26vw, 22px); font-weight: 500; color: var(--text); margin-bottom: 6px; }
     .explore-text p { font-size: clamp(13.5px, 1vw, 17px); color: var(--text-secondary); line-height: 1.55; }
-    .explore-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-family: 'Google Sans', sans-serif; font-size: clamp(13px, 0.93vw, 16px); font-weight: 500; color: var(--accent); }
+    .explore-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; font-family: var(--font-ui); font-size: clamp(13px, 0.93vw, 16px); font-weight: 500; color: var(--accent); }
     .explore-card:hover .explore-more svg { transform: translateX(4px); }
     .explore-more svg { width: 16px; height: 16px; transition: transform 0.2s; }
 
@@ -190,7 +170,7 @@
     .explore-more-label {
       display: flex; align-items: center; gap: 12px;
       margin-top: clamp(36px, 3.4vw, 60px); margin-bottom: clamp(16px, 1.5vw, 24px);
-      font-family: 'Google Sans', sans-serif; font-size: 13px; font-weight: 500;
+      font-family: var(--font-ui); font-size: 13px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary);
     }
     .explore-more-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
@@ -209,7 +189,7 @@
       background: var(--blue-bg); color: var(--g-blue);
     }
     .explore-tile-icon svg { width: 17px; height: 17px; }
-    .explore-tile-text h4 { font-family: 'Google Sans', sans-serif; font-size: clamp(14px, 1.02vw, 16.5px); font-weight: 500; color: var(--text); margin-bottom: 3px; display: flex; align-items: center; gap: 7px; }
+    .explore-tile-text h4 { font-family: var(--font-ui); font-size: clamp(14px, 1.02vw, 16.5px); font-weight: 500; color: var(--text); margin-bottom: 3px; display: flex; align-items: center; gap: 7px; }
     .explore-tile-soon { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-tertiary); background: var(--surface-dim); border: 1px solid var(--border); border-radius: 20px; padding: 2px 8px; text-transform: uppercase; }
     .explore-tile-text p { font-size: clamp(12px, 0.86vw, 14px); color: var(--text-secondary); line-height: 1.5; }
 
@@ -226,8 +206,8 @@
     .radar-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .radar-legend-dot--active { background: var(--accent); }
     .radar-legend-dot--watching { background: var(--text-tertiary); }
-    .radar-legend-label { font-weight: 500; color: var(--text); font-family: 'Google Sans', sans-serif; flex: 1; }
-    .radar-legend-status { font-size: 12px; padding: 2px 10px; border-radius: var(--radius-pill); font-weight: 500; font-family: 'Google Sans', sans-serif; }
+    .radar-legend-label { font-weight: 500; color: var(--text); font-family: var(--font-ui); flex: 1; }
+    .radar-legend-status { font-size: 12px; padding: 2px 10px; border-radius: var(--radius-pill); font-weight: 500; font-family: var(--font-ui); }
     .radar-legend-status--active { background: var(--green-bg); color: var(--g-green); }
     .radar-legend-status--watching { background: var(--surface-card); color: var(--text-tertiary); border: 1px solid var(--border); }
 
@@ -237,17 +217,16 @@
     .cta h2 { font-size: clamp(24px, 2.5vw, 44px); font-weight: 500; letter-spacing: -0.8px; color: var(--text); margin-bottom: clamp(10px, 0.9vw, 16px); }
     .cta p { font-size: clamp(14.5px, 1.12vw, 20px); color: var(--text-secondary); line-height: 1.6; margin-bottom: clamp(22px, 2vw, 34px); }
 
+    @media (max-width: 360px) {
+      .hero .io-btn { padding-inline: 16px; }
+    }
     @media (max-width: 640px) {
       .skill-status-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .section { padding: 68px 20px; }
-      .hero { padding: 120px 20px 90px; }
+      .work-links { grid-template-columns: 1fr; gap: 0; }
       .explore-grid { grid-template-columns: 1fr; }
-      .metrics-inner { grid-template-columns: repeat(2, 1fr); }
-      .metric:nth-child(2) { border-right: none; }
-      .metric:nth-child(3), .metric:nth-child(4) { border-top: 1px solid var(--border); }
-      .scroll-indicator { display: none; }
     }
   </style>
 </head>
@@ -376,53 +355,35 @@
     </div>
   </aside>
 
-  <!-- ─── Hero ─── -->
-  <section class="hero">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div class="hero-mark"><img src="/resources/profile-photo.jpg" alt="Abhay Tyagi"></div>
-    <div class="hero-pill">
-      <span class="dot"></span>
-      Senior Product Manager @ ServiceNow
-    </div>
-    <h1>Building the future of <span class="grad-text">Customer Success</span> with AI</h1>
-    <p class="hero-sub">I lead all AI features — including AI agents that work on their own — for the Customer Success platform at ServiceNow, a Fortune 500 enterprise software company, serving 400+ enterprise accounts. The numbers below tell the results; <a href="/profile" style="color: var(--accent);">the full profile</a> tells the story.</p>
-    <div class="hero-actions">
-      <a href="/proof-of-value" class="io-btn io-btn--primary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        Explore Proof of Value
-      </a>
-      <a href="/profile" class="io-btn io-btn--secondary">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        View Profile
-      </a>
-    </div>
-
-    <div class="scroll-indicator">
-      <div class="scroll-indicator-track"><div class="scroll-indicator-dot"></div></div>
-    </div>
+  <main id="main-content">
+  <section class="hero" aria-labelledby="intro-heading">
+    <img class="hero-portrait" src="/resources/profile-photo.jpg" alt="Abhay Tyagi" width="160" height="160" fetchpriority="high">
+    <p class="hero-byline">Abhay Tyagi · Senior Product Manager at ServiceNow</p>
+    <h1 id="intro-heading">I build AI tools for the person walking into the meeting.</h1>
+    <p class="hero-sub">When a brief sounds convincing, how does a customer success manager know what they can trust? That’s one of the questions behind my work.</p>
+    <a href="/case-studies/case-study-1" class="io-btn io-btn--primary">Compare two example briefs <span class="hero-arrow" aria-hidden="true">→</span></a>
+    <a class="hero-project" href="/projects#offerloop">
+      <small>Independent build</small>
+      <strong>Inside Offerloop <span class="hero-arrow" aria-hidden="true">→</span></strong>
+    </a>
   </section>
 
-  <!-- ─── Metrics ─── -->
-  <section class="metrics">
-    <div class="metrics-inner">
-      <div class="metric">
-        <div class="metric-value grad-text">~75%</div>
-        <div class="metric-label">Average Annual Growth in Yearly Contract Revenue ($18M → $110M)</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value grad-text">19</div>
-        <div class="metric-label">AI Agents Built</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value grad-text">0→120</div>
-        <div class="metric-label">Premium-Tier Upgrades Driven by AI Features</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value grad-text">400+</div>
-        <div class="metric-label">Enterprise Accounts, Fortune 500 to Mid-Market</div>
+  <section class="selected-work" aria-labelledby="selected-heading">
+    <div class="section-inner">
+      <h2 id="selected-heading">Selected product work</h2>
+      <div class="work-links">
+        <a class="work-link" href="/proof-of-value/platform-thinking">
+          <span><small>Team practice · Public template</small>Where does the team find the decision?</span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="work-link" href="/reference-prd">
+          <span><small>Product scope · Example PRD</small>What’s worth saving after an interview?</span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="work-link" href="/metrics-dashboard">
+          <span><small>Analytics · Worked example</small>What counts as product adoption?</span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -431,9 +392,8 @@
   <section class="section">
     <div class="section-inner">
       <div class="section-head">
-        <div class="eyebrow">Explore</div>
-        <h2>Everything, three clicks deep</h2>
-        <p>The work I've shipped, the tools I built to run my team, and the skills behind it — all backed by evidence, not just claims.</p>
+        <h2>Explore the portfolio</h2>
+        <p>Explore my career, independent projects, and examples of how I approach product decisions.</p>
       </div>
       <div class="explore-grid">
         <a href="/profile" class="explore-card">
@@ -452,7 +412,7 @@
           </div>
           <div class="explore-text">
             <h3>My Claude Code Stack</h3>
-            <p>I use the AI coding tool Claude Code to run my team's day-to-day work — how it started, and how it's grown into a full operating system.</p>
+            <p>How I use Claude Code to build personal tools, from my PM workspace to this portfolio.</p>
           </div>
           <span class="explore-more">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </a>
@@ -462,7 +422,7 @@
           </div>
           <div class="explore-text">
             <h3>Proof of Value</h3>
-            <p>10 core product management skills, each proven by real work I've shipped — from setting product direction to keeping AI agents safe and well-priced.</p>
+            <p>Ten product skills illustrated through public projects and worked examples.</p>
           </div>
           <span class="explore-more">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
         </a>
@@ -486,15 +446,15 @@
         </a>
         <a href="/projects" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-          <div class="explore-tile-text"><h4>Projects</h4><p>Shipped work across the AI agent platform, by product area.</p></div>
+          <div class="explore-tile-text"><h4>Projects</h4><p>Offerloop, my public operating-system templates, and other independent builds.</p></div>
         </a>
         <a href="/reference-prd" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-          <div class="explore-tile-text"><h4>Reference PRD</h4><p>A full sanitized product requirements document, the way I actually write them.</p></div>
+          <div class="explore-tile-text"><h4>Reference PRD</h4><p>An example product spec for helping candidates remember an interview.</p></div>
         </a>
         <a href="/agent-evals" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <div class="explore-tile-text"><h4>Agent Eval Rubrics</h4><p>How I decide an AI agent is good enough to ship — the scoring rubric itself.</p></div>
+          <div class="explore-tile-text"><h4>Agent Eval Rubrics</h4><p>Try evaluating an AI answer using a fictional volunteer handoff.</p></div>
         </a>
         <a href="/skills-tools" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
@@ -517,8 +477,8 @@
     <div class="section-inner">
       <div class="section-head">
         <div class="eyebrow">Proof of Value</div>
-        <h2>10 strategic skills, backed by evidence</h2>
-        <p>Each skill is marked Active only once it's demonstrated through shipped work — the evidence lives on the Proof of Value page.</p>
+        <h2>10 product skills in practice</h2>
+        <p>Explore public project examples and the tradeoffs I consider when making product decisions.</p>
       </div>
       <div class="skill-status-grid" id="radar-legend"></div>
     </div>
@@ -535,6 +495,8 @@
       </a>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <div class="footer-inner">
@@ -557,12 +519,12 @@
       { name: 'Reusable Architecture',  active: true },
       { name: 'Agent Governance',        active: true },
       { name: 'Domain Expertise',        active: true },
-      { name: 'Design Thinking',         active: false },
+      { name: 'Design Thinking',         active: true },
       { name: 'Navigating Ambiguity',    active: false },
       { name: 'Stakeholder Management',  active: true },
       { name: 'Pricing Strategy',        active: true },
       { name: 'Delivery Discipline',     active: true },
-      { name: 'Ethical AI',              active: false },
+      { name: 'Ethical AI',              active: true },
     ];
 
     function buildLegend() {
@@ -571,7 +533,7 @@
         <div class="radar-legend-item">
           <span class="radar-legend-dot radar-legend-dot--${s.active ? 'active' : 'watching'}"></span>
           <span class="radar-legend-label">${s.name}</span>
-          <span class="radar-legend-status radar-legend-status--${s.active ? 'active' : 'watching'}">${s.active ? 'Active' : 'Watching'}</span>
+          <span class="radar-legend-status radar-legend-status--${s.active ? 'active' : 'watching'}">${s.active ? 'Active' : 'Design example'}</span>
         </div>
       `).join('');
     }

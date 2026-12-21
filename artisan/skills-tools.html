@@ -30,8 +30,12 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     body { overflow-x: hidden; }
@@ -45,7 +49,7 @@
     .section-inner { max-width: 1200px; margin: 0 auto; }
     .eyebrow {
       font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--text-tertiary); margin-bottom: 14px; font-family: 'Google Sans', sans-serif;
+      color: var(--text-tertiary); margin-bottom: 14px; font-family: var(--font-ui);
     }
     .section-head h1, .section-head h2 {
       font-size: clamp(26px, 2.8vw, 46px); font-weight: 500; letter-spacing: -0.8px;
@@ -58,7 +62,7 @@
       display: flex; gap: clamp(16px, 2vw, 32px); flex-wrap: wrap;
       margin-top: clamp(24px, 2vw, 36px);
     }
-    .freq-legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); font-family: 'Google Sans', sans-serif; }
+    .freq-legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); font-family: var(--font-ui); }
     .freq-dots { display: flex; gap: 3px; }
     .freq-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
     .freq-dots.freq-daily span { background: var(--accent); }
@@ -89,12 +93,12 @@
       width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       background: var(--accent-bg); color: var(--accent);
-      font-family: 'Google Sans Display', sans-serif; font-weight: 700; font-size: 15px;
+      font-family: var(--font-display); font-weight: 700; font-size: 15px;
     }
-    .tool-card h3 { font-family: 'Google Sans', sans-serif; font-size: 17px; font-weight: 500; color: var(--text); }
+    .tool-card h3 { font-family: var(--font-ui); font-size: 17px; font-weight: 500; color: var(--text); }
     .tool-card-cat {
       font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-tertiary);
-      font-family: 'Google Sans', sans-serif; margin-top: -6px;
+      font-family: var(--font-ui); margin-top: -6px;
     }
     .tool-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
 
@@ -245,73 +249,12 @@
       </div>
     </section>
 
-    <!-- ─── Enterprise product stack ─── -->
-    <section class="section">
-      <div class="section-inner">
-        <div class="section-head">
-          <div class="eyebrow">Enterprise Product Stack</div>
-          <h2>What the day job actually runs on</h2>
-          <p>ServiceNow builds on ServiceNow. Every category below — tickets, roadmap, analytics, experimentation — is an internal system rather than an off-the-shelf tool, so I can't name the products. What I can name is the job each one does, because that part transfers to any Fortune 500 stack.</p>
-        </div>
-        <div class="tool-grid cards">
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">DL</div>
-            </div>
-            <div class="tool-card-cat">Delivery Tracking · Jira-class</div>
-            <h3>Internal Agile Platform</h3>
-            <p>Epics, stories, and sprint management for the Customer Success product across six releases — plus the release-planning system the CS product itself integrates with.</p>
-          </div>
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">RM</div>
-            </div>
-            <div class="tool-card-cat">Roadmap &amp; Prioritization · Productboard-class</div>
-            <h3>Internal Roadmap System</h3>
-            <p>Where multi-quarter roadmap planning happens: intake from field and support, opportunity scoring against effort, and the commit/no-commit call that goes to executive review.</p>
-          </div>
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">TM</div>
-            </div>
-            <div class="tool-card-cat">Product Analytics · Amplitude/Mixpanel-class</div>
-            <h3>Internal Telemetry &amp; Dashboards</h3>
-            <p>The auto-refresh analytics framework I built on it tracks adoption across 5 products and 500+ enterprise users — funnels, cohort retention, and the usage evidence behind roadmap calls.</p>
-          </div>
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">EX</div>
-            </div>
-            <div class="tool-card-cat">Experimentation</div>
-            <h3>Feature Flags &amp; Staged Rollout</h3>
-            <p>Enterprise B2B rarely allows clean A/B splits at account level, so most validation is staged rollout by cohort with instrumented success criteria defined before launch.</p>
-          </div>
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">IN</div>
-            </div>
-            <div class="tool-card-cat">Integration Surface</div>
-            <h3>Salesforce · Microsoft Dynamics · GenAI APIs</h3>
-            <p>The third-party systems I led integrations with, tripling platform ecosystem reach — the part of the stack that isn't internal.</p>
-          </div>
-          <div class="tool-card">
-            <div class="tool-card-top">
-              <div class="tool-icon">Fg</div>
-            </div>
-            <div class="tool-card-cat">Design</div>
-            <h3>Figma</h3>
-            <p>The one industry-standard tool in the day-job loop — flows and screens reviewed with design and engineering before a spec is considered done.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ─── Daily drivers ─── -->
     <section class="section">
       <div class="section-inner">
         <div class="section-head">
           <div class="eyebrow">Daily Driver</div>
-          <h2>What's open every day, outside the internal stack</h2>
+          <h2>Tools I use for writing and building</h2>
           <p>These don't leave the toolbar. Between them they cover writing, coding, and shipping — nothing here is optional.</p>
         </div>
         <div class="tool-grid cards">
@@ -321,7 +264,7 @@
             </div>
             <div class="tool-card-cat">AI Coding Agent</div>
             <h3>Claude Code</h3>
-            <p>My primary AI coding agent — built the automated helpers, ready-made routines, and shortcuts that run my team's workflow, plus this entire portfolio site.</p>
+            <p>I use Claude Code to build my independent projects and maintain this portfolio.</p>
           </div>
           <div class="tool-card">
             <div class="tool-card-top">
@@ -353,7 +296,7 @@
             </div>
             <div class="tool-card-cat">Version Control</div>
             <h3>GitHub</h3>
-            <p>Everything I build gets owned and published here — personal projects, this site, side experiments. Nothing stays local.</p>
+            <p>I share this portfolio and my public templates here.</p>
           </div>
           <div class="tool-card">
             <div class="tool-card-top">
@@ -433,6 +376,7 @@
       </div>
     </section>
 
+    <section class="additional-evidence"><h2>From a screen annotation to a prototype</h2><p>I use annotated mockups to turn feedback into a design someone can try. On a fictional registration form, for example, a reviewer could mark an unclear label and compare two alternatives in context.</p></section>
     <footer>
       <div class="footer-inner">
         <span class="footer-text">Abhay Tyagi — Built with Claude Code</span>

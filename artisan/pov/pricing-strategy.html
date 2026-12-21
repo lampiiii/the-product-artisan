@@ -22,20 +22,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing Strategy — The Product Artisan</title>
-  <meta name="description" content="Treating GenAI compute cost as a designed-for input to product architecture — cache-vs-regenerate tradeoffs, bounded prompts, and cadence chosen by volume and value.">
+  <meta name="description" content="I consider the cost of AI alongside the value a user gets from a fresh answer.">
   <meta property="og:title" content="Pricing Strategy — Proof of Value">
-  <meta property="og:description" content="Treating GenAI compute cost as a designed-for input to product architecture, not an afterthought.">
+  <meta property="og:description" content="I consider the cost of AI alongside the value a user gets from a fresh answer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/proof-of-value/pricing-strategy">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Pricing Strategy — Proof of Value">
-  <meta name="twitter:description" content="Treating GenAI compute cost as a designed-for input to product architecture, not an afterthought.">
+  <meta name="twitter:description" content="I consider the cost of AI alongside the value a user gets from a fresh answer.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     .page { margin-top: 0; }
@@ -99,7 +102,7 @@
       .comparison-header--after { border-radius: 0; }
       .comparison-row:last-child .comparison-cell--before { border-radius: 0; }
       .comparison-row:last-child .comparison-cell--after { border-radius: 0 0 8px 8px; }
-      footer { padding: 24px 20px; }
+
     }
   </style>
 </head>
@@ -232,119 +235,21 @@
   </div>
 
   <div class="page">
-
     <div class="hero">
       <div class="hero-badge">Proof of Value</div>
       <h1><span>Pricing</span> Strategy</h1>
-      <p>Running AI costs real money every time it's used, and that cost grows as more people use the feature — it's a direct cost of running the product, not a rounding error. Treating it that way is as much a pricing decision as an engineering one.</p>
+      <p>I consider the cost of AI alongside the value a user gets from a fresh answer.</p>
     </div>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">2</div>
-        <div class="stat-label">Cadence Models, Chosen By Volume</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">Time-Boxed</div>
-        <div class="stat-label">Cache Expiry</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">Bounded</div>
-        <div class="stat-label">Activity Window</div>
-      </div>
-    </div>
-
     <div class="content">
-
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-          </div>
-          <div class="section-title">The Cost of Running AI Scales With Usage</div>
-        </div>
-        <div class="section-desc">Traditional software features cost roughly the same to run whether one person or a thousand use them. An AI feature that calls a language model every time someone uses it doesn't work that way — every single use has a real cost attached. That changes what "just ship it" means: a feature that looks free to use can quietly become too expensive to sustain as it grows. Recognizing that, and designing around it before the bill arrives, means treating cost-per-use as a real design input — not a finance team's problem to catch after launch.</div>
-      </div>
-
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-          </div>
-          <div class="section-title">Reuse Results First, Regenerate Only When Needed</div>
-        </div>
-        <div class="section-desc">An AI insight feature in the Customer Success product was heading toward a pattern where every single page view triggered a fresh, costly AI call — with cost rising in a straight line as usage grew, and no limit in sight. The fix was to save and reuse previous results, with clear limits on when a fresh one gets generated:</div>
-        <div class="comparison">
-          <div class="comparison-row">
-            <div class="comparison-header comparison-header--before">Before</div>
-            <div class="comparison-header comparison-header--after">After</div>
-          </div>
-          <div class="comparison-row">
-            <div class="comparison-cell comparison-cell--before">Every page view triggers a fresh, costly AI call</div>
-            <div class="comparison-cell comparison-cell--after">Check the saved result first — most views cost nothing extra</div>
-          </div>
-          <div class="comparison-row">
-            <div class="comparison-cell comparison-cell--before">No limit on how much history gets fed into the AI each time</div>
-            <div class="comparison-cell comparison-cell--after">Limited to a recent, bounded window of activity — keeps both cost and each request's size in check</div>
-          </div>
-          <div class="comparison-row">
-            <div class="comparison-cell comparison-cell--before">No limit on how outdated a saved result could get</div>
-            <div class="comparison-cell comparison-cell--after">Saved results expire on a fixed schedule and refresh automatically — nothing goes stale forever</div>
-          </div>
-          <div class="comparison-row">
-            <div class="comparison-cell comparison-cell--before">Users can't tell if what they're seeing is current</div>
-            <div class="comparison-cell comparison-cell--after">A visible "last generated" timestamp shows freshness at a glance</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-          </div>
-          <div class="section-title">Two Similar Features, Two Different Answers</div>
-        </div>
-        <div class="section-desc">A second, related AI feature in the same product area kept a simpler daily-refresh approach instead of adopting the same save-and-reuse pattern — because it's used less often and driven by specific triggers, so daily generation is still affordable there. Same underlying cost concern, two different answers chosen based on each feature's actual usage and value — not one uniform rule applied everywhere for convenience. That's the core pricing instinct: match the cost approach to the specific feature's economics, not to whatever's easiest to build once.</div>
-      </div>
-
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          </div>
-          <div class="section-title">The Operating Principle</div>
-        </div>
-        <div class="section-desc">The idea that drove the whole redesign: <strong>you can't pass unlimited AI running costs onto the customer without a plan.</strong> Whatever an AI feature costs to run has to be designed for up front — through reusing results, limiting how much data feeds each request, setting clear expiry times, and choosing a refresh rate based on actual usage — the same way you'd think through pricing and packaging, not bolted on reactively once the bill arrives.</div>
-      </div>
-
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-          </div>
-          <div class="section-title">Also Shown Outside the Day Job</div>
-        </div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--green"></div>
-            <div>
-              <div class="item-name">Cost-aware by default, even on a project with one user</div>
-              <div class="item-desc">Recomp's voice-log extraction call runs at the cheapest useful effort setting for a short classification task, and skips the API call entirely for an empty transcript instead of paying for a no-op request — the habit holds even when the "customer" is just me.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <blockquote class="quote-block">
-          A feature that looks "free" to the user but has no limit on what it costs to run isn't a pricing problem for later — it's a pricing decision being made by default, right now, by whoever built it. Owning that decision on purpose is the job.
-          <div class="quote-block-footer">Last updated: 2026-07-01</div>
-        </blockquote>
-      </div>
-
+      <section class="section">
+        <h2 class="section-title">A question of timing</h2>
+        <p class="section-desc">Imagine a candidate returning to yesterday’s practice plan. If their interview and notes are the same, reopening the plan should let them pick up where they left off. Regenerating it can cost money and move the very question they came back to practice.</p>
+      </section>
+      <section class="section">
+        <h2 class="section-title">What would change my mind</h2>
+        <p class="section-desc">A newly scheduled interview changes what the candidate needs. I would offer to revise the plan, explain what changed, and keep the previous version available. To assess pricing, I would first ask which preparation decisions people value enough to pay for.</p>
+      </section>
     </div>
-
     <footer>
       <div class="footer-inner">
         <span class="footer-text">Abhay Tyagi — Built with Claude Code</span>

@@ -22,20 +22,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reusable Architecture — The Product Artisan</title>
-  <meta name="description" content="One information architecture, applied identically across five product lines and 100+ features — templated, composable, and reused rather than rebuilt per team.">
+  <meta name="description" content="I design templates around decisions people make repeatedly.">
   <meta property="og:title" content="Reusable Architecture — Proof of Value">
-  <meta property="og:description" content="One information architecture, applied identically across five product lines and 100+ features.">
+  <meta property="og:description" content="I design templates around decisions people make repeatedly.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/proof-of-value/reusable-architecture">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Reusable Architecture — Proof of Value">
-  <meta name="twitter:description" content="One information architecture, applied identically across five product lines and 100+ features.">
+  <meta name="twitter:description" content="I design templates around decisions people make repeatedly.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500|Roboto+Mono:400,500&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.setAttribute('data-theme','light');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans+Display:400,500,700|Google+Sans:400,500,700|Google+Sans+Text:400,500,700|Roboto+Mono:400,500&amp;display=swap">
+  <script>
+    let initialTheme = 'light';
+    try { if (localStorage.getItem('artisan-theme') === 'dark') initialTheme = 'dark'; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+  </script>
   <link rel="stylesheet" href="/assets/css/shared.css">
   <style>
     /* --- Page Layout --- */
@@ -147,7 +150,7 @@
     }
     .tree-icon--folder { color: var(--accent); }
     .tree-icon--file { color: var(--text-tertiary); }
-    .tree-name { font-weight: 600; color: var(--text); white-space: nowrap; font-family: 'Source Code Pro', monospace; font-size: 13px; }
+    .tree-name { font-weight: 600; color: var(--text); white-space: nowrap; font-family: var(--font-mono); font-size: 13px; }
     .tree-desc {
       font-size: 12px; color: var(--text-tertiary);
       margin-left: auto; padding-left: 12px; white-space: nowrap;
@@ -186,7 +189,7 @@
       .tree-item { flex-wrap: wrap; }
       .tree-desc { white-space: normal; margin-left: 0; padding-left: 26px; flex-basis: 100%; }
       .tree-item--l3 { padding-left: 56px; }
-      footer { padding: 24px 20px; }
+
     }
   </style>
 </head>
@@ -324,174 +327,21 @@
   </aside>
 
   <div class="page">
-
-    <!-- --- Hero --- -->
     <div class="hero">
       <div class="hero-badge">Proof of Value</div>
       <h1><span>Reusable</span> Architecture</h1>
-      <p>One consistent way of organizing work, applied the same way across five product lines and 100+ features — not a different process per team, and not one-off solutions rebuilt from scratch every time.</p>
+      <p>I design templates around decisions people make repeatedly.</p>
     </div>
-
-    <!-- --- Stats --- -->
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">5</div>
-        <div class="stat-label">Product Lines, One Shape</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">100+</div>
-        <div class="stat-label">Features, One Architecture</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">70+</div>
-        <div class="stat-label">Reusable Skills</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">~30</div>
-        <div class="stat-label">Specialized Agents</div>
-      </div>
-    </div>
-
     <div class="content">
-
-      <!-- --- 1. Canonical Feature Record --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <div class="section-title">One Single Source of Truth Per Feature</div>
-        </div>
-        <div class="section-desc">Every feature — 100+ of them, across every product line — maps to exactly one file that lists: owners across product, engineering, design, and research; current status and target date; every linked item in the team's work-tracking system; and any related team communication channel. This one file is what every dashboard, every automation, and every teammate reads from — there's no second copy of the truth to keep in sync.</div>
-      </div>
-
-      <!-- --- 2. The Same Lifecycle, Every Time --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          </div>
-          <div class="section-title">The Same Folder Shape, Every Feature</div>
-        </div>
-        <div class="section-desc">A feature's lifecycle runs through the same five stages regardless of which product line it belongs to — so a new teammate can navigate any feature in the system without being told where to look.</div>
-        <div class="file-tree">
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Inputs</span>
-            <span class="tree-desc">Designs, research, meeting notes, feasibility findings, reference docs</span>
-          </div>
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Spec</span>
-            <span class="tree-desc">The PRD and any prototypes, pre-handoff</span>
-          </div>
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Shipped</span>
-            <span class="tree-desc">Release notes, explicit scope-cut documentation, tech specs, real UI screenshots</span>
-          </div>
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--folder"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M10 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-8l-2-2z"/></svg></div>
-            <span class="tree-name">Handoff</span>
-            <span class="tree-desc">Cross-team docs so other teams don't need a live meeting for context</span>
-          </div>
-          <div class="tree-item tree-item--l1">
-            <div class="tree-icon tree-icon--file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="tree-name">Backlog</span>
-            <span class="tree-desc">Running "what's next" — carries forward anything cut or newly requested</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 2.5 Organizing Principle --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--accent">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <div class="section-title">One Simple Rule Decides Where Anything Goes</div>
-        </div>
-        <div class="section-desc">Not everything is a feature. One simple set of questions decides where any new piece of content belongs, so the system can't slowly turn into a dumping ground: is this about one specific feature? Product-wide context, like roadmap or customers? Product-wide reference material, like architecture or data structure? Team-wide reference material, like the design system? Is it about people, a repeatable practice, a recurring team review, or the platform itself? Each answer points to exactly one folder — "where does this go" always has one right answer, not a fresh judgment call each time.</div>
-      </div>
-
-      <!-- --- 3. Scaffolding Automation --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="section-title">Automatically Set Up, Never Rebuilt by Hand</div>
-        </div>
-        <div class="section-desc">The folder structure above is never assembled manually. One shortcut instantly creates a new feature's full folder set, already filled in with its core file; another creates a new dated instance of a recurring team review — the same setup every cycle, never rebuilt from scratch; and a third can automatically sort an <strong>entire product's existing backlog</strong> into this structure, grouping existing work into features — and it's safe to run more than once, so it never creates duplicates of work already sorted.</div>
-      </div>
-
-      <!-- --- 4. A Reusable Skill Library, By Bucket --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <div class="section-title">Built Once, Reused Across Every Product Line</div>
-        </div>
-        <div class="section-desc">70+ skills and roughly 30 specialized agents live in shared buckets (Research, PRD Authoring, Planning &amp; Records, Communications, Presentations, Design &amp; Prototyping) rather than being rebuilt per team — every product line draws from the same library instead of improvising its own process. Full breakdown of each bucket on <a href="/proof-of-value/platform-thinking" style="color: var(--accent);">Platform Thinking &rarr;</a></div>
-      </div>
-
-      <!-- --- 5. Build Discipline --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--red">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          </div>
-          <div class="section-title">Reusable Doesn't Mean Unmaintained</div>
-        </div>
-        <div class="section-desc">Two disciplines keep the library from drifting or shipping half-finished:</div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">A shared foundation, loaded first</div>
-              <div class="item-desc">Every design-related tool loads a common set of building blocks (colors, components, accessibility rules) before creating anything — so results stay consistent with each other instead of drifting apart over time.</div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="item-dot item-dot--red"></div>
-            <div>
-              <div class="item-name">Unfinished parts are labeled, not hidden</div>
-              <div class="item-desc">Several newer pieces are clearly marked as not-yet-confirmed and require someone to sign off before they're allowed to go live — the system never silently presents half-built work as finished.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 5b. Also Shown Outside the Day Job --- -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-icon section-icon--yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          </div>
-          <div class="section-title">Also Shown Outside the Day Job</div>
-        </div>
-        <div class="items">
-          <div class="item">
-            <div class="item-dot item-dot--yellow"></div>
-            <div>
-              <div class="item-name">Shared primitives, not per-screen copies</div>
-              <div class="item-desc">Recomp's cross-cutting UI (a shared bottom-sheet host, toast system) and data access layer are built once and reused across every feature screen — the daily-checklist, workout-log, meal-log, and voice-log screens all pull from the same primitives instead of each rolling its own.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- --- 6. Quote --- -->
-      <div class="section">
-        <blockquote class="quote-block">
-          The best system isn't the one that solves today's feature — it's the one where the 104th feature is just as easy to set up as the 1st. Every part of this — the records, the folder structure, the setup shortcuts — is designed to work across all product lines, not just one.
-          <div class="quote-block-footer">Last updated: 2026-07-01</div>
-        </blockquote>
-      </div>
-
+      <section class="section">
+        <h2 class="section-title">Choose the smallest common structure</h2>
+        <p class="section-desc">A feature proposal needs a user problem, someone responsible for the decision, and a way to check the result. A useful template gives those facts a predictable home while leaving space for a sketch or research note when one helps.</p>
+      </section>
+      <section class="section">
+        <h2 class="section-title">Try the public template</h2>
+        <p class="section-desc">Open the <a href="https://github.com/lampiiii/team-operating-system">Team Operating System template</a> and trace a feature from its description to handoff. My test for reuse is whether another person could explain the decision after reading it.</p>
+      </section>
     </div>
-
     <footer>
       <div class="footer-inner">
         <span class="footer-text">Abhay Tyagi — Built with Claude Code</span>

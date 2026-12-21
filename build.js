@@ -33,23 +33,9 @@ const PAGES = {
   'artisan/404.html':                              '404.html',
 };
 
-const STATIC_DIRS = ['assets', 'resources'];
+const publicFiles = require('./public-files');
 
-function rimraf(target) {
-  if (fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
-}
-
-function copyDir(src, dest) {
-  fs.mkdirSync(dest, { recursive: true });
-  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
-    const s = path.join(src, entry.name);
-    const d = path.join(dest, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
-    else fs.copyFileSync(s, d);
-  }
-}
-
-rimraf(DIST);
+fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 
 for (const [src, dest] of Object.entries(PAGES)) {
@@ -59,9 +45,12 @@ for (const [src, dest] of Object.entries(PAGES)) {
   fs.copyFileSync(srcPath, destPath);
 }
 
-for (const dir of STATIC_DIRS) {
-  const srcPath = path.join(ROOT, dir);
-  if (fs.existsSync(srcPath)) copyDir(srcPath, path.join(DIST, dir));
+for (const name of publicFiles) {
+  const dest = path.join(DIST, name);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, name), dest);
 }
 
-console.log(`Built ${Object.keys(PAGES).length} pages + ${STATIC_DIRS.join(', ')} into dist/`);
+fs.copyFileSync(path.join(ROOT, '_headers'), path.join(DIST, '_headers'));
+
+console.log(`Built ${Object.keys(PAGES).length} pages and ${publicFiles.length} public assets into dist/`);
