@@ -22,14 +22,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Abhay Tyagi | The Product Artisan</title>
-  <meta name="description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
+  <meta name="description" content="CareerWeft, founded by Abhay Tyagi, plus public product-workspace templates and independent builds.">
   <meta property="og:title" content="Projects — Abhay Tyagi">
-  <meta property="og:description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
+  <meta property="og:description" content="CareerWeft, founded by Abhay Tyagi, plus public product-workspace templates and independent builds.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/projects">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Projects — Abhay Tyagi">
-  <meta name="twitter:description" content="Offerloop, public product-workspace templates, and independent builds by Abhay Tyagi.">
+  <meta name="twitter:description" content="CareerWeft, founded by Abhay Tyagi, plus public product-workspace templates and independent builds.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,7 @@
     .tab-soon { opacity: 0.55; }
     .tab-soon .tab-name { color: var(--text-secondary); }
 
-    #tab-offerloop:focus-visible ~ .project-tabs label[for="tab-offerloop"],
+    #tab-careerweft:focus-visible ~ .project-tabs label[for="tab-careerweft"],
     #tab-pmos:focus-visible ~ .project-tabs label[for="tab-pmos"],
     #tab-teamos:focus-visible ~ .project-tabs label[for="tab-teamos"],
     #tab-artisan:focus-visible ~ .project-tabs label[for="tab-artisan"],
@@ -105,7 +105,7 @@
     }
 
     /* Active tab state, keyed off each radio */
-    #tab-offerloop:checked ~ .project-tabs label[for="tab-offerloop"],
+    #tab-careerweft:checked ~ .project-tabs label[for="tab-careerweft"],
     #tab-pmos:checked ~ .project-tabs label[for="tab-pmos"],
     #tab-teamos:checked ~ .project-tabs label[for="tab-teamos"],
     #tab-artisan:checked ~ .project-tabs label[for="tab-artisan"],
@@ -114,7 +114,7 @@
       border-color: var(--accent);
       background: var(--accent-bg);
     }
-    #tab-offerloop:checked ~ .project-tabs label[for="tab-offerloop"] .tab-dot,
+    #tab-careerweft:checked ~ .project-tabs label[for="tab-careerweft"] .tab-dot,
     #tab-pmos:checked ~ .project-tabs label[for="tab-pmos"] .tab-dot,
     #tab-teamos:checked ~ .project-tabs label[for="tab-teamos"] .tab-dot,
     #tab-artisan:checked ~ .project-tabs label[for="tab-artisan"] .tab-dot,
@@ -127,7 +127,7 @@
     /* Panels — hidden unless their radio is checked */
     .project-panel { display: none; scroll-margin-top: calc(var(--nav-height) + 12px); }
     @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    #tab-offerloop:checked ~ .project-panels .panel-offerloop,
+    #tab-careerweft:checked ~ .project-panels .panel-careerweft,
     #tab-pmos:checked ~ .project-panels .panel-pmos,
     #tab-teamos:checked ~ .project-panels .panel-teamos,
     #tab-artisan:checked ~ .project-panels .panel-artisan,
@@ -230,6 +230,19 @@
     .shot-label { font-size: 11.5px; color: var(--text-tertiary); text-align: center; }
     @media (max-width: 860px) {
       .shot-row { grid-template-columns: repeat(2, 1fr); padding: 24px 20px 4px; }
+    }
+
+    /* --- CareerWeft --- */
+    .cw-icon { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; }
+    .cw-hero { padding: 32px 36px 0; }
+    .cw-hero img, .cw-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border-strong); }
+    .cw-hero figcaption, .cw-shot span { display: block; margin-top: 10px; font-size: 12.5px; color: var(--text-tertiary); }
+    .cw-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 36px 36px; }
+    .cw-shot { text-decoration: none; }
+    .cw-shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 768px) {
+      .cw-hero { padding: 24px 20px 0; }
+      .cw-shots { grid-template-columns: 1fr; padding: 0 20px 24px; }
     }
 
     /* --- Carousel prev/next --- */
@@ -410,13 +423,13 @@
         Projects
       </div>
       <h1 class="page-title">Products and <span>operating systems</span></h1>
-      <p class="page-sub">Offerloop brings together a candidate’s applications, interview rounds, and preparation. Explore it alongside my public PM templates and independent builds.</p>
+      <p class="page-sub">I founded CareerWeft, a private record of your work for when you need a résumé or an interview answer. Explore it alongside my public PM templates and independent builds.</p>
     </div>
 
     <div class="stage">
 
       <!-- Radios drive the switcher — no JS required -->
-      <input type="radio" name="project" id="tab-offerloop" checked class="project-radio">
+      <input type="radio" name="project" id="tab-careerweft" checked class="project-radio">
       <input type="radio" name="project" id="tab-pmos" class="project-radio">
       <input type="radio" name="project" id="tab-teamos" class="project-radio">
       <input type="radio" name="project" id="tab-artisan" class="project-radio">
@@ -424,7 +437,7 @@
       <input type="radio" name="project" id="tab-next" class="project-radio">
 
       <div class="project-tabs">
-        <label for="tab-offerloop" class="project-tab"><span class="tab-dot"></span><span class="tab-copy"><span class="tab-name">Offerloop</span><span class="tab-tag">Independent · Job-search workspace</span></span></label>
+        <label for="tab-careerweft" class="project-tab"><span class="tab-dot"></span><span class="tab-copy"><span class="tab-name">CareerWeft</span><span class="tab-tag">Founder — live in beta</span></span></label>
         <label for="tab-pmos" class="project-tab">
           <span class="tab-dot"></span>
           <span class="tab-copy">
@@ -463,16 +476,86 @@
       </div>
 
       <div class="project-panels">
-        <div id="offerloop" class="project-panel panel-offerloop"><div class="detail"><div class="detail-top"><div><div class="detail-name">Offerloop</div><div class="detail-tag">I built a job-search workspace that remembers which résumé a candidate sent, what each interview tested, and what to prepare next.</div></div></div><div class="detail-body"><div class="detail-section-label">One application, three moments</div><div class="detail-desc"><p>Fictional candidate walkthrough</p><ol class="decision-list"><li><strong>Application</strong> · Maya applies for a platform PM role and attaches the résumé she actually sent.</li><li><strong>Round</strong> · Before the product interview, she revisits the job description and saves the questions she wants to practice.</li><li><strong>Debrief</strong> · She records the question about platform adoption and what she missed. That question joins her personal library for the next interview.</li></ol></div>
-<section class="practice-demo" aria-labelledby="practice-question" hidden>
-  <p>Maya’s debrief · Interactive example</p>
-  <h3 id="practice-question">How would you measure platform adoption?</h3>
-  <p>Next time, I’d start by defining who had a chance to use the feature.</p>
-  <button type="button" class="io-btn io-btn--secondary" id="toggle-practice">Save for practice</button>
-  <p role="status">Practice list · No questions saved.</p>
-</section>
-<div class="detail-section-label">What I built</div><div class="detail-desc"><p>The application connects each role with its résumé, rounds, debriefs, and offers. Candidates can reuse past questions and compare compensation in lakhs per annum. Core tracking and manual editing work independently of AI assistance.</p></div>
-<div class="detail-section-label">Keeping longer tasks recoverable</div><div class="detail-desc"><p>AI requests are stored in PostgreSQL with their status. A candidate can leave the page and return to the result, and a retry can resume the work. I used synthetic applications, interview rounds, and résumé fixtures to exercise the relationships and signed-in flows locally.</p></div></div></div></div>
+        <!-- ══════════ CareerWeft ══════════ -->
+        <div id="careerweft" class="project-panel panel-careerweft">
+          <div class="detail">
+            <div class="detail-top">
+              <div class="detail-heading">
+                <img class="cw-icon" src="/assets/img/careerweft/icon.svg" alt="" width="52" height="52">
+                <div>
+                  <div class="detail-name">CareerWeft</div>
+                  <div class="detail-tag">A private record of your work. Save what you learn and what you’ve done while it’s fresh, then use it for your résumé and interviews when you want a new job.</div>
+                  <span class="note-pill">Founder · Live, free during the beta</span>
+                </div>
+              </div>
+              <div class="detail-links">
+                <a href="https://careerweft.com" target="_blank" rel="noopener" class="detail-link detail-link--primary">Visit CareerWeft</a>
+                <a href="https://app.careerweft.com/docs" target="_blank" rel="noopener" class="detail-link">Read the docs</a>
+              </div>
+            </div>
+
+            <figure class="cw-hero">
+              <img src="/assets/img/careerweft/home.webp" alt="CareerWeft home screen showing the next interview and counts of saved jobs, questions, notes and stories" width="1800" height="1156">
+              <figcaption>The home screen shows your next interview and everything you’ve saved. All screenshots use sample data.</figcaption>
+            </figure>
+
+            <div class="detail-body">
+              <div>
+                <div class="detail-section-label">Why I founded it</div>
+                <p class="detail-desc">Good work is easy to forget. Six months after a project, the numbers and the lessons are gone, and a layoff or a good opening can come with little notice. I wanted one place to write things down, so I built it. I run it as a side project, and people are using it today.</p>
+
+                <div class="detail-section-label">Try the idea: save a question after an interview</div>
+                <section class="practice-demo" aria-labelledby="practice-question" hidden>
+                  <p>Maya’s debrief · Interactive example</p>
+                  <h3 id="practice-question">How would you measure platform adoption?</h3>
+                  <p>Next time, I’d start by defining who had a chance to use the feature.</p>
+                  <button type="button" class="io-btn io-btn--secondary" id="toggle-practice">Save for practice</button>
+                  <p role="status">Practice list · No questions saved.</p>
+                </section>
+                <div class="stack-row" style="margin-top: 0;">
+                  <span class="stack-pill">Next.js</span><span class="stack-pill">TypeScript</span><span class="stack-pill">PostgreSQL</span><span class="stack-pill">Claude</span><span class="stack-pill">MCP</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="detail-section-label">What it does</div>
+                <ul class="decision-list">
+                  <li><strong>Library</strong> · Keep notes, stories, and interview questions with your answers.</li>
+                  <li><strong>Jobs</strong> · Track the roles you choose, with the résumé you used for each.</li>
+                  <li><strong>Prep</strong> · Plan each interview round, then save what you were asked for the next one.</li>
+                  <li><strong>Offers</strong> · Compare offers side by side in lakhs per annum.</li>
+                </ul>
+
+                <div class="detail-section-label" style="margin-top: 24px;">Product decisions</div>
+                <ul class="decision-list">
+                  <li><strong>AI is optional.</strong> Notes, search, job tracking, and offer comparison all work without it.</li>
+                  <li><strong>The person decides.</strong> CareerWeft never applies for a job or contacts anyone on your behalf.</li>
+                  <li><strong>Résumés use your own facts.</strong> Tailoring draws only on what’s in your profile.</li>
+                  <li><strong>Longer AI tasks are recoverable.</strong> Requests are stored with their status, so you can leave the page and come back to the result.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cw-shots">
+            <a class="cw-shot" href="/assets/img/careerweft/plan.webp" target="_blank" rel="noopener">
+              <img src="/assets/img/careerweft/plan.webp" alt="Interview plan for a final round, with what the round decides and a preparation checklist" width="1400" height="933" loading="lazy">
+              <span>A plan for each interview round</span>
+            </a>
+            <a class="cw-shot" href="/assets/img/careerweft/library.webp" target="_blank" rel="noopener">
+              <img src="/assets/img/careerweft/library.webp" alt="Question bank showing a question asked in several interviews" width="1400" height="933" loading="lazy">
+              <span>Questions, and where each one came up</span>
+            </a>
+            <a class="cw-shot" href="/assets/img/careerweft/jobs.webp" target="_blank" rel="noopener">
+              <img src="/assets/img/careerweft/jobs.webp" alt="Job board with saved, applied, interviewing and offer columns" width="1400" height="933" loading="lazy">
+              <span>The jobs you chose, by stage</span>
+            </a>
+            <a class="cw-shot" href="/assets/img/careerweft/offers.webp" target="_blank" rel="noopener">
+              <img src="/assets/img/careerweft/offers.webp" alt="Two job offers compared side by side in lakhs per annum" width="1400" height="920" loading="lazy">
+              <span>Offers compared in lakhs per annum</span>
+            </a>
+            </div>
+          </div>
+        </div>
 
         <!-- ══════════ PANEL 1 — PM Operating System ══════════ -->
         <div id="pmos" class="project-panel panel-pmos">
@@ -813,7 +896,8 @@
     (() => {
       const projectRadios = document.querySelectorAll('.project-radio');
       function selectProjectFromURL() {
-        const project = location.hash.slice(1) || 'offerloop';
+        let project = location.hash.slice(1) || 'careerweft';
+        if (project === 'offerloop') project = 'careerweft'; // former name, kept for old links
         const radio = document.getElementById('tab-' + project);
         if (radio && radio.matches('.project-radio')) radio.checked = true;
       }

@@ -22,9 +22,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Abhay Tyagi — The Product Artisan</title>
-  <meta name="description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
+  <meta name="description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success, and the founder of CareerWeft. Explore his experience, product judgment, and independent projects.">
   <meta property="og:title" content="Abhay Tyagi — The Product Artisan">
-  <meta property="og:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
+  <meta property="og:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success, and the founder of CareerWeft. Explore his experience, product judgment, and independent projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/">
   <meta property="og:image" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/assets/og-image.jpg">
@@ -32,7 +32,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Abhay Tyagi — The Product Artisan">
-  <meta name="twitter:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success. Explore his experience, product judgment, and independent projects.">
+  <meta name="twitter:description" content="Abhay Tyagi is a Senior Product Manager at ServiceNow working on enterprise AI and customer success, and the founder of CareerWeft. Explore his experience, product judgment, and independent projects.">
   <meta name="twitter:image" content="https://the-product-artisan.abhay-tyagi-2021.workers.dev/assets/og-image.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='0.5' stop-color='%234285f4'/><stop offset='1' stop-color='%238ab4f8'/></linearGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='58' fill='white'>A</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,18 +86,8 @@
       color: var(--text-secondary); line-height: 1.55;
       max-width: 55ch; margin: 16px 0 22px;
     }
-    .hero-project {
-      width: min(100%, 640px);
-      margin-top: clamp(28px, 3vw, 44px);
-      padding: 15px 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      border-block: 1px solid var(--border);
-      color: var(--accent); text-decoration: none;
-    }
-    .hero-project small { color: var(--text-secondary); }
     .hero-arrow { display: inline-block; }
     .hero .io-btn:is(:hover, :focus-visible, :active) { transform: none; }
-    .hero-project:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
     .hero a:focus-visible, .work-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     @media (prefers-reduced-motion: no-preference) {
       .hero-arrow { transition: transform 140ms ease-out; }
@@ -116,6 +106,25 @@
       line-height: 1.1; color: var(--text); margin-bottom: clamp(8px, 0.8vw, 14px);
     }
     .section-head p { font-size: clamp(14.5px, 1.12vw, 20px); color: var(--text-secondary); line-height: 1.6; max-width: 40em; }
+
+    /* CareerWeft feature */
+    .founder-link { color: var(--accent); text-decoration: none; }
+    .founder-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
+    .venture { padding: clamp(40px, 5vw, 84px) clamp(24px, 4vw, 60px); border-top: 1px solid var(--border); }
+    .venture-inner {
+      max-width: 1360px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 4vw, 72px);
+    }
+    .venture-name { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .venture-name img { width: 48px; height: 48px; border-radius: 12px; }
+    .venture-name strong { display: block; font-family: var(--font-ui); font-size: 20px; font-weight: 500; color: var(--text); }
+    .venture-name small { font-size: 13px; color: var(--text-secondary); }
+    .venture h2 { font-size: clamp(26px, 2.8vw, 46px); font-weight: 500; letter-spacing: -0.8px; line-height: 1.1; color: var(--text); text-wrap: balance; }
+    .venture p { margin: 16px 0 24px; font-size: clamp(15px, 1.12vw, 19px); color: var(--text-secondary); line-height: 1.6; max-width: 36em; }
+    .venture-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .venture-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); }
+    .venture-shot figcaption { margin-top: 10px; font-size: 12.5px; color: var(--text-tertiary); }
+    @media (max-width: 900px) { .venture-inner { grid-template-columns: 1fr; } }
 
     /* Selected work */
     .selected-work {
@@ -358,14 +367,31 @@
   <main id="main-content">
   <section class="hero" aria-labelledby="intro-heading">
     <img class="hero-portrait" src="/resources/profile-photo.jpg" alt="Abhay Tyagi" width="160" height="160" fetchpriority="high">
-    <p class="hero-byline">Abhay Tyagi · Senior Product Manager at ServiceNow</p>
+    <p class="hero-byline">Abhay Tyagi · Senior Product Manager at ServiceNow · Founder of <a class="founder-link" href="/projects#careerweft">CareerWeft</a></p>
     <h1 id="intro-heading">I build AI tools for the person walking into the meeting.</h1>
     <p class="hero-sub">When a brief sounds convincing, how does a customer success manager know what they can trust? That’s one of the questions behind my work.</p>
     <a href="/case-studies/case-study-1" class="io-btn io-btn--primary">Compare two example briefs <span class="hero-arrow" aria-hidden="true">→</span></a>
-    <a class="hero-project" href="/projects#offerloop">
-      <small>Independent build</small>
-      <strong>Inside Offerloop <span class="hero-arrow" aria-hidden="true">→</span></strong>
-    </a>
+  </section>
+
+  <section class="venture" aria-labelledby="venture-heading">
+    <div class="venture-inner">
+      <div>
+        <div class="venture-name">
+          <img src="/assets/img/careerweft/icon.svg" alt="" width="48" height="48">
+          <div><strong>CareerWeft</strong><small>Founder · Live, free during the beta</small></div>
+        </div>
+        <h2 id="venture-heading">I founded CareerWeft so people can remember their best work when they need it.</h2>
+        <p>It’s a private record of what you learn and do at work. Save it while it’s fresh, then use it for your résumé and interviews when you want a new job. I build it alongside my day job, and people are using it today.</p>
+        <div class="venture-actions">
+          <a href="https://careerweft.com" target="_blank" rel="noopener" class="io-btn io-btn--primary">Visit CareerWeft</a>
+          <a href="/projects#careerweft" class="io-btn io-btn--secondary">See how it works</a>
+        </div>
+      </div>
+      <figure class="venture-shot">
+        <a href="/projects#careerweft"><img src="/assets/img/careerweft/home.webp" alt="CareerWeft home screen showing the next interview and counts of saved jobs, questions, notes and stories" width="1800" height="1156"></a>
+        <figcaption>CareerWeft’s home screen, with sample data.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="selected-work" aria-labelledby="selected-heading">
@@ -446,7 +472,7 @@
         </a>
         <a href="/projects" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-          <div class="explore-tile-text"><h4>Projects</h4><p>Offerloop, my public operating-system templates, and other independent builds.</p></div>
+          <div class="explore-tile-text"><h4>Projects</h4><p>CareerWeft, my public operating-system templates, and other independent builds.</p></div>
         </a>
         <a href="/reference-prd" class="explore-tile">
           <div class="explore-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
